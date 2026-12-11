@@ -6,7 +6,6 @@ import { HERO_CONTENT } from "@/app/lib/constants";
 import { fadeInUp } from "@/app/lib/animations";
 import Button from "@/app/components/ui/Button";
 import Icon from "@/app/components/ui/Icon";
-import { scrollToElement } from "@/app/lib/utils";
 
 export default function HeroSection() {
   const roles = HERO_CONTENT.subheadline.split("|").map((role) => role.trim());
@@ -62,10 +61,10 @@ export default function HeroSection() {
               transition={{ delay: 0.15 }}
               className="mt-[clamp(1.5rem,4svh,2.5rem)] sm:mt-10 grid grid-cols-2 sm:flex gap-3 justify-center lg:justify-start"
             >
-              <Button variant="primary" size="lg" onClick={() => scrollToElement("contact")}>
+              <Button variant="primary" size="lg" href="#contact">
                 {HERO_CONTENT.cta.primary}
               </Button>
-              <Button variant="outline" size="lg" onClick={() => scrollToElement("experience")}>
+              <Button variant="outline" size="lg" href="#experience">
                 {HERO_CONTENT.cta.secondary}
               </Button>
             </motion.div>
@@ -109,8 +108,8 @@ export default function HeroSection() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.6 }}
       >
-        <button
-          onClick={() => scrollToElement("about")}
+        <a
+          href="#about"
           className="group flex flex-col items-center justify-center gap-2 min-w-11 min-h-11 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
           aria-label="Scroll to content"
         >
@@ -118,7 +117,7 @@ export default function HeroSection() {
           <span className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--color-border)] bg-white/70 shadow-[var(--shadow-soft)] group-hover:border-[var(--color-border-strong)] transition-colors scroll-cue">
             <Icon name="arrowDown" className="w-4 h-4" />
           </span>
-        </button>
+        </a>
       </motion.div>
     </section>
   );

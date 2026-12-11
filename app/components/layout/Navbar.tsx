@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_ITEMS, SITE_CONFIG, HERO_CONTENT } from "@/app/lib/constants";
 import { cn, scrollToElement } from "@/app/lib/utils";
@@ -22,7 +22,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
+  // Real anchor links (crawlable, open in a new tab, work without JS);
+  // with JS we take over to close the menu and scroll with the navbar offset.
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     const id = href.replace("#", "");
     setIsMobileMenuOpen(false);
     // Small delay to let menu close before scrolling
@@ -52,31 +56,33 @@ export default function Navbar() {
           <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center h-16 w-full">
             {/* Left: Logo */}
             <div className="flex justify-start">
-              <button
-                onClick={() => scrollToElement("hero")}
+              <a
+                href="#hero"
+                onClick={(event) => handleNavClick(event, "#hero")}
                 className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] hover:text-[var(--color-accent-secondary)] transition-colors whitespace-nowrap"
               >
                 {SITE_CONFIG.name}
-              </button>
+              </a>
             </div>
 
             {/* Center: Navigation */}
             <div className="flex items-center justify-center gap-1">
               {NAV_ITEMS.map((item) => (
-                <button
+                <a
                   key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  className="h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-[var(--color-bg-tertiary)]/70 transition-colors whitespace-nowrap"
+                  href={item.href}
+                  onClick={(event) => handleNavClick(event, item.href)}
+                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-[var(--color-bg-tertiary)]/70 transition-colors whitespace-nowrap"
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
             </div>
 
             {/* Right: primary action (keeps the grid balanced below lg) */}
             <div className="lg:hidden" />
             <div className="hidden lg:flex justify-end">
-              <Button variant="primary" size="sm" onClick={() => scrollToElement("contact")}>
+              <Button variant="primary" size="sm" href="#contact">
                 {HERO_CONTENT.cta.primary}
               </Button>
             </div>
@@ -85,12 +91,13 @@ export default function Navbar() {
           {/* Mobile: Simple flex layout */}
           <div className="flex md:hidden items-center justify-between h-16">
             {/* Logo */}
-            <button
-              onClick={() => scrollToElement("hero")}
+            <a
+              href="#hero"
+              onClick={(event) => handleNavClick(event, "#hero")}
               className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]"
             >
               {SITE_CONFIG.name}
-            </button>
+            </a>
 
             {/* Mobile Menu Button */}
             <button
@@ -131,13 +138,14 @@ export default function Navbar() {
             >
               <div className="px-4 py-3">
                 {NAV_ITEMS.map((item) => (
-                  <button
+                  <a
                     key={item.href}
-                    onClick={() => handleNavClick(item.href)}
+                    href={item.href}
+                    onClick={(event) => handleNavClick(event, item.href)}
                     className="flex items-center w-full h-12 px-4 text-left text-base font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)] rounded-xl transition-colors"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             </motion.div>

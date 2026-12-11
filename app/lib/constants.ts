@@ -3,10 +3,13 @@
  * Centralized content and configuration
  */
 
+/** The one public job title, used everywhere (page title, hero, about, schema, llms.txt). */
+export const JOB_TITLE = 'AI & Tech Leader';
+
 export const SITE_CONFIG = {
   name: 'Or Nuri',
   hebrewName: 'אור נורי',
-  title: 'Or Nuri - Senior Tech Lead at monday.com | AI & Entrepreneurship',
+  title: 'Or Nuri - AI & Tech Leader at monday.com | AI Agents, Startup Advisor',
   description: 'Or Nuri leads strategic AI initiatives across R&D at monday.com, building autonomous AI agents that ship real work to production. AI expert and startup advisor. MSc in Machine Learning & Data Science. Co-founded adjusti.co, acquired by Teikametrics in 2020.',
   url: 'https://or-nuri.com',
   email: 'ornuri17@gmail.com',
@@ -20,7 +23,7 @@ export const HERO_CONTENT = {
   headline: 'Or Nuri',
   hebrewHeadline: 'אור נורי',
   tagline: 'I build autonomous AI agents that collaborate - and ship real work to production.',
-  subheadline: 'AI & Tech Leader | Founder | Startup Advisor',
+  subheadline: `${JOB_TITLE} | Founder | Startup Advisor | Speaker`,
   cta: {
     primary: "Let's Connect",
     secondary: 'View Experience',
@@ -34,8 +37,8 @@ export const ABOUT_CONTENT = {
     "I'm Or Nuri (אור נורי), an AI & Tech Leader at monday.com, where I lead broad, high-impact strategic projects across R&D that embed AI into the company's processes to improve both the product and the company's efficiency. One of them: teams of autonomous AI agents that find accessibility issues in our product and carry each fix all the way to production.",
     "Before that, I tech led monday.com's Collaborative Work Management group of ~20 developers, an AI-first organization that embeds AI directly into products to actually do the work for monday.com customers and improve collaboration between teams and agents. I specialize in building AI-powered products that scale.",
     "Previously, I co-founded adjusti.co, an ecommerce market intelligence platform that provided insights to help customers make better data-driven decisions. We created comprehensive robust datasets for AI algorithms, achieving best results for AI-based bidders and other optimization systems. adjusti.co was acquired by Teikametrics in 2020.",
-    "I hold an MSc in Machine Learning & Data Science and a BSc in Computer Science from Reichman University, and I'm an alumnus of the prestigious Zell Entrepreneurship Program, where I built and launched adjusti.co.",
-    "Today, I serve on advisory boards and help startups integrate AI into their products, navigate technical architecture challenges, and build high-performing engineering teams. My approach centers on clarity, empathy, and continuous learning.",
+    "I hold an MSc in Machine Learning & Data Science and a BSc in Computer Science from Reichman University. I'm also an alumnus of Reichman's Zell Entrepreneurship Program (2017-2018), a selective one-year program where I built and launched adjusti.co.",
+    "Today, I serve on advisory boards and help startups integrate AI into their products, navigate technical architecture challenges, and build high-performing engineering teams. I also speak about AI agents in production and about bootstrapping a startup to an exit. My approach centers on clarity, empathy, and continuous learning.",
   ],
   highlights: [
     'Leading strategic AI initiatives across R&D at monday.com',
@@ -46,11 +49,29 @@ export const ABOUT_CONTENT = {
   ],
 };
 
+export const EDUCATION = [
+  {
+    id: 'msc',
+    title: 'MSc, Machine Learning & Data Science',
+    institution: 'Reichman University',
+  },
+  {
+    id: 'bsc',
+    title: 'BSc, Computer Science',
+    institution: 'Reichman University',
+  },
+  {
+    id: 'zell',
+    title: 'Zell Entrepreneurship Program (2017-2018)',
+    institution: 'Reichman University',
+  },
+];
+
 export const EXPERIENCE_TIMELINE = [
   {
     id: 'monday',
     year: '2021 - Present',
-    title: 'AI & Tech Leader',
+    title: JOB_TITLE,
     company: 'monday.com',
     logo: '/logos/monday.jpeg',
     description: 'Leads strategic AI initiatives across R&D at monday.com: broad, high-impact projects that embed AI into the company\'s processes to improve the product and the company\'s efficiency, including autonomous AI agents that find and fix accessibility issues end to end. Previously tech led the Collaborative Work Management group of ~20 developers, an AI-first organization that embeds AI directly into products to do work for customers and improve collaboration between teams and agents, serving millions of users worldwide.',
@@ -104,22 +125,6 @@ export const EXPERIENCE_TIMELINE = [
     ],
   },
   {
-    id: 'zell',
-    year: '2017 - 2018',
-    title: 'Zell Entrepreneurship Program',
-    company: 'Reichman University',
-    logo: '/logos/reichman.jpeg',
-    description: 'One of Israel\'s most prestigious and selective entrepreneurship programs at Reichman University. An intensive one-year program combining academic excellence with real-world startup development, mentorship from top entrepreneurs and VCs, and access to Israel\'s thriving tech ecosystem.',
-    achievements: [
-      'Selected from highly competitive pool (acceptance rate <5%)',
-      'Intensive one-year curriculum: business strategy, fundraising, product development, and go-to-market',
-      'Direct mentorship from successful entrepreneurs, VCs, and industry leaders',
-      'Access to exclusive network of alumni founders and Israel\'s tech ecosystem',
-      'Built and launched adjusti.co from 0 to 1 during the program',
-      'Acquired hands-on experience in fundraising, team building, and scaling startups',
-    ],
-  },
-  {
     id: 'icast',
     year: '2016 - 2017',
     title: 'R&D Manager',
@@ -141,19 +146,19 @@ export const LEADERSHIP_PILLARS = [
   {
     id: 'trust',
     title: 'Trust & Transparency',
-    description: 'Building teams on trust, open and honest communication, and egoless environments. I believe in creating spaces where people can speak freely, share ideas without ego, and grow together through transparent dialogue.',
+    description: 'Teams built on trust, open communication and no ego, where people can speak freely and grow together.',
     icon: '🤝',
   },
   {
     id: 'ownership',
     title: 'Ownership & Execution',
-    description: 'Empowering teams with full ownership and a can-do approach. I believe in learning with your hands, rolling up your sleeves, and taking complete responsibility for outcomes. Action over perfection, results over excuses.',
+    description: 'Full ownership and a can-do approach: learn by doing, take responsibility for outcomes, and prefer action over perfection.',
     icon: '⚡',
   },
   {
     id: 'empowerment',
     title: 'Empowerment & Impact',
-    description: 'Leading without authority through enablement and customer-centric thinking. I focus on removing blockers, enabling teams to make decisions, and keeping the customer at the center of everything we build.',
+    description: 'Leading without authority: removing blockers, letting teams decide, and keeping the customer at the center.',
     icon: '🚀',
   },
 ];
@@ -163,28 +168,28 @@ export const EXPERTISE_AREAS = [
     id: 'ai-ml',
     title: 'AI & Machine Learning',
     icon: '🤖',
-    description: 'MSc in Machine Learning & Data Science. Building AI-first products with AI agents that autonomously complete work. Created ecommerce market intelligence platforms powering AI-based bidders and optimization systems.',
+    description: 'MSc in Machine Learning & Data Science. Builds AI-first products and autonomous AI agents that do real work, from customer-facing agents to agents that ship accessibility fixes to production.',
     skills: ['AI Agents', 'Machine Learning', 'Market Intelligence', 'AI Product Strategy', 'MLOps', 'Predictive Analytics', 'Data Science'],
   },
   {
     id: 'product',
     title: 'Technical Leadership',
     icon: '👥',
-    description: 'Leading strategic AI initiatives across monday.com R&D. Previously tech led ~20 developers in an AI-first organization and led AI adoption across the directorate. Unique experience across all company stages: 0 to 1 (founding), 1 to 100 (early growth), 100 to 1K (scaling), and 1K to 1M+ (massive scale). Expert in technology infrastructure decisions and technical strategy.',
+    description: 'Leads strategic AI initiatives across monday.com R&D, after tech leading an AI-first group of ~20 developers. Experience at every company stage, from founding (0 to 1) to massive scale (1K to 1M+).',
     skills: ['Tech Leadership', 'AI Adoption', '0-to-1 Development', '1-to-100 Growth', '100-to-1K Scaling', '1K-to-1M+ Scale', 'Technical Strategy'],
   },
   {
     id: 'fullstack',
     title: 'Scalability & Performance',
     icon: '🔥',
-    description: 'Scaled products from tens of thousands to tens of millions of daily requests. Built 24/7 monitoring systems at zip code granularity. Reduced latency 50% through protocol modernization. Led full stack modernization (C# to Node.js/React, Windows to Linux).',
+    description: 'Scaled products from tens of thousands to tens of millions of daily requests, built 24/7 market monitoring at zip code granularity, and led full stack modernizations.',
     skills: ['High Scalability', 'Performance Optimization', 'Real-time Monitoring', 'Protocol Design', 'Stack Modernization', 'Cloud Infrastructure'],
   },
   {
     id: 'management',
     title: 'SRE & Engineering Excellence',
     icon: '⭐',
-    description: 'Integrated SLOs improving availability from 89% to 99.9% and p99 latency from 84% to 99.9%. Led full refactors deleting 10K+ lines of code. Leading on-call training across international R&D. Knowledge sharing on AI, SLOs, Testing, Observability.',
+    description: 'Integrated SLOs that took availability from 89% to 99.9%, led refactors that deleted 10K+ lines, and leads on-call training across international R&D.',
     skills: ['SLOs/SLIs', 'Observability', 'On-call Leadership', 'Code Quality', 'Testing', 'Refactoring', 'Knowledge Sharing'],
   },
 ];
@@ -290,6 +295,33 @@ export const MEDIA_COVERAGE = {
   ],
 };
 
+export const SPEAKING_CONTENT = {
+  title: 'Speaking & Podcasts',
+  description: 'Topics I can speak about from first-hand experience. Talks, panels, podcasts and interviews are all welcome.',
+  topics: [
+    {
+      id: 'agents-in-production',
+      title: 'AI agents in production',
+      description: 'How autonomous AI agents can find accessibility issues and ship the fixes all the way to production, and what it takes to treat agents like team members with a well-defined role.',
+    },
+    {
+      id: 'ai-in-rnd',
+      title: 'Bringing AI into an R&D organization',
+      description: 'Leading AI adoption across engineering teams at monday.com, and how the developer role changes in the AI era.',
+    },
+    {
+      id: 'bootstrapping',
+      title: 'Bootstrapping to an exit',
+      description: 'Building adjusti.co with no external funding to 2,000+ brands, selling it to Teikametrics, and then leading engineering at the acquirer.',
+    },
+  ],
+  featured: {
+    label: "The accessibility agents project was featured on monday.com's Startup for Startup podcast, ep. 359 (July 2026)",
+    url: 'https://www.youtube.com/watch?v=XYWJDX9qggQ',
+  },
+  cta: 'Invite me to speak',
+};
+
 export const ADVISORY_CONTENT = {
   title: 'Advisory Work',
   description: "I'm passionate about helping startups integrate AI and navigate the journey from idea to product-market fit. I serve on advisory boards and work closely with founders on:",
@@ -335,6 +367,10 @@ export const FAQ_CONTENT = {
       answer: 'Or advises Seed-Series B startups on AI integration, ML architecture, technical strategy, and team building. You can reach him via LinkedIn (linkedin.com/in/or-nuri/) or schedule a call directly through his Google Calendar link.',
     },
     {
+      question: 'What does Or Nuri speak about?',
+      answer: 'Or speaks about AI agents in production (including the autonomous accessibility agents he leads at monday.com), bringing AI into R&D organizations, and bootstrapping a startup to an exit. The accessibility agents project was featured on monday.com\'s Startup for Startup podcast (episode 359, July 2026). To invite him to speak, reach him via LinkedIn (linkedin.com/in/or-nuri/) or schedule a call through his Google Calendar link.',
+    },
+    {
       question: 'What makes Or Nuri a good podcast or media guest?',
       answer: 'Or offers multiple compelling story arcs: bootstrapped a startup from 0 to acquisition with no external funding, transitioned from founder to Head of Engineering at the acquirer, and now leads strategic AI initiatives across R&D at monday.com, including autonomous AI agents that fix accessibility issues end to end. He holds an MSc in ML & Data Science applied to real-world product leadership.',
     },
@@ -342,8 +378,9 @@ export const FAQ_CONTENT = {
 };
 
 export const CONTACT_CONTENT = {
-  title: "Let's Build Something Great Together",
-  description: "Whether you're looking for advisory support, exploring leadership opportunities, or just want to connect, I'd love to hear from you.",
+  title: "Let's Talk",
+  description: "Advising your startup, a talk or podcast, a leadership role, or just a chat about AI agents. Pick whatever works for you.",
+  reasons: ['Startup advisory', 'Talks & podcasts', 'Leadership roles', 'Just to connect'],
   cta: {
     primary: 'Schedule a Call',
     secondary: 'Download CV',
@@ -353,8 +390,8 @@ export const CONTACT_CONTENT = {
 export const NAV_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Leadership', href: '#leadership' },
   { label: 'Expertise', href: '#expertise' },
+  { label: 'Speaking', href: '#speaking' },
   { label: 'Media', href: '#media' },
   { label: 'Advisory', href: '#advisory' },
   { label: 'FAQ', href: '#faq' },

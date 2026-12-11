@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FAQ_CONTENT } from '@/app/lib/constants';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import SectionHeading from '@/app/components/ui/SectionHeading';
@@ -36,6 +36,7 @@ export default function FAQSection() {
                 <div key={index} className={isOpen ? 'bg-[var(--color-bg-secondary)]/60' : undefined}>
                   <h3 className="[text-wrap:pretty]">
                     <button
+                      type="button"
                       onClick={() => setOpenIndex(isOpen ? null : index)}
                       className="group w-full flex items-start justify-between gap-5 px-5 sm:px-7 py-5 sm:py-6 text-left transition-colors hover:bg-[var(--color-bg-secondary)] focus-visible:outline-offset-[-3px]"
                       aria-expanded={isOpen}
@@ -55,23 +56,21 @@ export default function FAQSection() {
                       </span>
                     </button>
                   </h3>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={answerId}
-                        key="answer"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-5 sm:px-7 pb-6 pr-14 sm:pr-16 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* The answer is always in the HTML (crawlers and answer engines read it);
+                      a closed answer is only collapsed with CSS and made inert. */}
+                  <div
+                    id={answerId}
+                    inert={!isOpen}
+                    className={`faq-answer grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-5 sm:px-7 pb-6 pr-14 sm:pr-16 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

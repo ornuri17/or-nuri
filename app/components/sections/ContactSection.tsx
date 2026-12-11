@@ -72,6 +72,16 @@ export default function ContactSection() {
             <p className="text-base sm:text-lg md:text-xl leading-relaxed text-slate-300 max-w-2xl">
               {CONTACT_CONTENT.description}
             </p>
+            <ul aria-label="Good reasons to reach out" className="flex flex-wrap justify-center gap-2 pt-1">
+              {CONTACT_CONTENT.reasons.map((reason) => (
+                <li
+                  key={reason}
+                  className="px-3 py-1 rounded-full border border-white/15 bg-white/[0.06] text-sm font-medium text-slate-200"
+                >
+                  {reason}
+                </li>
+              ))}
+            </ul>
           </motion.div>
 
           {/* Contact Methods */}
@@ -98,7 +108,7 @@ export default function ContactSection() {
               external
               icon={<Icon name="video" className="w-5 h-5" />}
               label="Let's meet"
-              detail="Schedule a call"
+              detail="Book an intro call"
             />
           </motion.div>
         </motion.div>

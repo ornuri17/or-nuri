@@ -51,6 +51,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Without JavaScript, scroll animations never run and their elements stay
+            at opacity 0. Show everything, and open the FAQ answers and full About text. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style*="opacity:0"]{opacity:1!important;transform:none!important}.faq-answer,.about-full{grid-template-rows:1fr!important}</style>',
+          }}
+        />
       </head>
       <body className="antialiased">
         <WebMCPProvider />

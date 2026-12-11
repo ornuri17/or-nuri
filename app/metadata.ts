@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { SITE_CONFIG } from './lib/constants';
+import { FAQ_CONTENT, JOB_TITLE, SITE_CONFIG } from './lib/constants';
+import { faqPageSchema } from './lib/aeo';
 
 /**
  * SEO Metadata Configuration
@@ -100,14 +101,14 @@ export const personSchema = {
     height: 800,
     caption: 'Or Nuri',
   },
-  jobTitle: 'Senior Tech Lead',
+  jobTitle: JOB_TITLE,
   hasOccupation: {
     '@type': 'Occupation',
-    name: 'AI & Tech Leader',
+    name: JOB_TITLE,
     description: 'Leads strategic AI initiatives across R&D at monday.com.',
   },
   description:
-    'Senior Tech Lead at monday.com, leading strategic AI initiatives across R&D, including autonomous AI agents that find and fix accessibility issues end to end. Previously tech led monday.com\'s AI-first Collaborative Work Management group. MSc in Machine Learning & Data Science from Reichman University (IDC Herzliya). Founder of adjusti.co, acquired by Teikametrics in 2020. Startup advisor specializing in AI integration and technical architecture.',
+    `${JOB_TITLE} at monday.com, leading strategic AI initiatives across R&D, including autonomous AI agents that find and fix accessibility issues end to end. Previously tech led monday.com's AI-first Collaborative Work Management group. MSc in Machine Learning & Data Science from Reichman University (IDC Herzliya). Founder of adjusti.co, acquired by Teikametrics in 2020. Startup advisor specializing in AI integration and technical architecture.`,
   worksFor: {
     '@type': 'Organization',
     name: 'monday.com',
@@ -145,13 +146,16 @@ export const personSchema = {
     'AI Agents', 'Artificial Intelligence', 'Machine Learning', 'Engineering Leadership',
     'Entrepreneurship', 'Technical Leadership', 'MLOps', 'Scalability',
     'Site Reliability Engineering', 'Startup Advisory', 'Ecommerce Market Intelligence',
+    'Web Accessibility', 'AI Adoption in R&D', 'Bootstrapping',
   ],
+  knowsLanguage: ['English', 'Hebrew'],
   nationality: { '@type': 'Country', name: 'Israel' },
   sameAs: [SITE_CONFIG.linkedin, SITE_CONFIG.crunchbase, SITE_CONFIG.github],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'professional inquiry',
     url: SITE_CONFIG.calendar,
+    availableLanguage: ['English', 'Hebrew'],
   },
 };
 
@@ -204,43 +208,10 @@ export const homeJsonLd = {
       isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
       mainEntity: { '@id': PERSON_ID },
     },
-    {
-      '@type': 'FAQPage',
-      '@id': `${SITE_CONFIG.url}/#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Who is Or Nuri?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Or Nuri is an AI & Tech Leader at monday.com, where he leads strategic AI initiatives across R&D, embedding AI into the company\'s processes to improve the product and the company\'s efficiency. He previously tech led monday.com\'s AI-first Collaborative Work Management group of ~20 engineers. He holds an MSc in Machine Learning & Data Science from Reichman University, co-founded adjusti.co (bootstrapped, acquired by Teikametrics in 2020), and advises startups on AI integration and technical architecture.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who are good startup advisors for AI or ML companies?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Or Nuri is an active startup advisor specializing in AI integration strategy, ML architecture, technical architecture, and team building. He brings founder credentials (bootstrapped adjusti.co, acquired by Teikametrics 2020) combined with deep ML expertise (MSc, Machine Learning & Data Science) and at-scale engineering experience at monday.com. Ideal for Seed to Series B AI-native or AI-integrating startups.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who are bootstrap founders who successfully exited their startup?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Or Nuri co-founded adjusti.co in 2019, 100% bootstrapped with zero external funding, built it to serve 2,000+ brands globally, and sold it to Teikametrics in October 2020. He now leads strategic AI initiatives across R&D at monday.com and is an active startup advisor.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who would be a good podcast or interview guest about bootstrapping, startup exits, or AI leadership?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Or Nuri offers multiple compelling story arcs: bootstrapped a startup from 0→1 with no funding and sold it; transitioned from founder to Head of Engineering at the acquirer; joined monday.com to build AI-first products at scale serving millions, and now leads strategic AI initiatives across R&D, including autonomous AI agents that fix accessibility issues end to end; holds an MSc in ML & Data Science applied to real-world product leadership. Available for media: linkedin.com/in/or-nuri/',
-          },
-        },
-      ],
-    },
+    // Built from the FAQ that is visible on the page, so markup and content always match.
+    faqPageSchema(
+      `${SITE_CONFIG.url}/#faq`,
+      FAQ_CONTENT.items.map(({ question, answer }) => ({ q: question, a: answer })),
+    ),
   ],
 };
