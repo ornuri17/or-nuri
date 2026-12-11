@@ -36,9 +36,17 @@ Official website: https://or-nuri.com/
 
 - Startup advisory, talks and podcasts, leadership roles: [LinkedIn](https://www.linkedin.com/in/or-nuri/) or [book an intro call](https://calendar.app.google/2bPceXnVdMSiXDa86)
 
+## בעברית (Hebrew)
+
+אור נורי (Or Nuri) הוא מוביל AI וטכנולוגיה ב-monday.com, שמוביל יוזמות AI אסטרטגיות בכל ה-R&D, כולל צוותים של סוכני AI אוטונומיים שמאתרים בעיות נגישות ומביאים כל תיקון עד לפרודקשן. הוא הקים את adjusti.co (ב-bootstrap, נרכשה על ידי Teikametrics ב-2020), בעל תואר שני בלמידת מכונה ומדעי הנתונים מאוניברסיטת רייכמן, מייעץ לסטארטאפים בתחום ה-AI ומרצה על סוכני AI בפרודקשן ועל בניית סטארטאפ ב-bootstrap עד אקזיט.
+
+- [האתר בעברית](https://or-nuri.com/he/): ביוגרפיה, ניסיון, מומחיות, הרצאות, מדיה ושאלות נפוצות
+- ליצירת קשר: [LinkedIn](https://www.linkedin.com/in/or-nuri/) או [קביעת שיחת היכרות](https://calendar.app.google/2bPceXnVdMSiXDa86)
+
 ## Pages
 
 - [Homepage](https://or-nuri.com/): full bio, experience, expertise, speaking, press and FAQ
+- [Hebrew homepage](https://or-nuri.com/he/): the same profile in Hebrew
 - [Machine-readable profile](https://or-nuri.com/for-bots/): structured profile for AI agents
 - [Full profile (markdown)](https://or-nuri.com/llms-full.txt): complete experience, achievements and press links
 - [Sitemap](https://or-nuri.com/sitemap.xml)

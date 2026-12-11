@@ -21,7 +21,8 @@ export const SITE_CONFIG = {
 
 export const HERO_CONTENT = {
   headline: 'Or Nuri',
-  hebrewHeadline: 'אור נורי',
+  /** The name in the page's other language, shown under the headline. */
+  altName: { text: 'אור נורי', lang: 'he' },
   tagline: 'I build autonomous AI agents that collaborate - and ship real work to production.',
   subheadline: `${JOB_TITLE} | Founder | Startup Advisor | Speaker`,
   cta: {
@@ -194,7 +195,19 @@ export const EXPERTISE_AREAS = [
   },
 ];
 
-export const SUCCESS_STORIES = [
+export interface SuccessStory {
+  id: string;
+  title: string;
+  metric: string;
+  /** Overrides the metric's default size (for longer metrics). */
+  metricClassName?: string;
+  icon: string;
+  description: string;
+  impact: string;
+  link?: { label: string; url: string };
+}
+
+export const SUCCESS_STORIES: SuccessStory[] = [
   {
     id: 'a11y-agents',
     title: 'AI Accessibility Agents',
@@ -397,3 +410,51 @@ export const NAV_ITEMS = [
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
+
+/** Interface text that isn't part of a content block above. The Hebrew page has its own copy in constants.he.ts. */
+export const UI_TEXT = {
+  skipToContent: 'Skip to content',
+  mainNav: 'Main',
+  toggleMenu: 'Toggle menu',
+  /** Link to the same page in the other language. */
+  languageSwitch: {
+    label: 'עב',
+    href: '/he/',
+    lang: 'he',
+    ariaLabel: 'Hebrew version (עברית)',
+  },
+  portraitAlt: 'Or Nuri - Tech Leader & AI Expert',
+  scrollToContent: 'Scroll to content',
+  scrollToExplore: 'Scroll to explore',
+  elaborate: 'Elaborate',
+  summarize: 'Summarize',
+  education: 'Education',
+  organizations: "Organizations I've worked with",
+  experienceTitle: 'Experience',
+  showMore: 'Show more',
+  showLess: 'Show less',
+  logoAlt: (company: string) => `${company} logo`,
+  faviconAlt: (outlet: string) => `${outlet} favicon`,
+  leadership: {
+    title: 'Leadership Philosophy',
+    description: 'Three principles that guide my approach to building products and leading teams',
+  },
+  expertise: {
+    title: 'Technical Expertise',
+    description: 'A decade of experience across the full technology stack',
+  },
+  successStories: {
+    title: 'Success Stories',
+    description: 'Key achievements that define my journey',
+  },
+  watchEpisode: 'Watch the episode',
+  howICanHelp: 'How I Can Help',
+  advisoryCta: "Let's Discuss Your Startup",
+  contactReasonsLabel: 'Good reasons to reach out',
+  contactEmail: 'Email',
+  contactLinkedIn: 'LinkedIn',
+  connectWithMe: 'Connect with me',
+  letsMeet: "Let's meet",
+  bookIntroCall: 'Book an intro call',
+  rightsReserved: 'All rights reserved.',
+};

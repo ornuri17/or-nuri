@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { HERO_CONTENT } from "@/app/lib/constants";
+import { useContent } from "@/app/lib/i18n";
 import { fadeInUp } from "@/app/lib/animations";
 import Button from "@/app/components/ui/Button";
 import Icon from "@/app/components/ui/Icon";
 
 export default function HeroSection() {
+  const { HERO_CONTENT, UI } = useContent();
+  const altName = HERO_CONTENT.altName;
   const roles = HERO_CONTENT.subheadline.split("|").map((role) => role.trim());
 
   return (
@@ -21,7 +23,8 @@ export default function HeroSection() {
       <div className="flex-1 flex items-center max-w-6xl mx-auto px-6 sm:px-8 py-[clamp(1rem,3svh,2.5rem)] sm:py-16 w-full">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-[clamp(1.5rem,4.5svh,3rem)] sm:gap-10 lg:gap-16 items-center w-full">
           {/* Left side - Content */}
-          <div className="text-center lg:text-left">
+          {/* Physical alignment, so the other-language name below (its own dir) lines up with the rest */}
+          <div className="text-center lg:text-left lg:rtl:text-right">
             <motion.div
               variants={fadeInUp}
               initial="hidden"
@@ -31,11 +34,11 @@ export default function HeroSection() {
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.045em] leading-[1.02] text-[var(--color-text-primary)]">
                 {HERO_CONTENT.headline}
                 <span
-                  lang="he"
-                  dir="rtl"
+                  lang={altName.lang}
+                  dir={altName.lang === "he" ? "rtl" : "ltr"}
                   className="block mt-2 text-2xl sm:text-3xl lg:text-[2rem] font-medium tracking-normal leading-tight text-[var(--color-text-secondary)]"
                 >
-                  {HERO_CONTENT.hebrewHeadline}
+                  {altName.text}
                 </span>
               </h1>
               <p className="text-xl sm:text-2xl lg:text-[1.75rem] font-medium tracking-[-0.02em] leading-[1.35] text-[var(--color-text-primary)]/85 max-w-xl mx-auto lg:mx-0">
@@ -87,7 +90,7 @@ export default function HeroSection() {
               <div className="relative aspect-[4/5] rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden bg-slate-200 ring-1 ring-black/5 shadow-[0_2px_4px_rgba(15,23,42,0.06),0_24px_48px_-16px_rgba(15,26,51,0.35)]">
                 <Image
                   src="/images/or-nuri-professional.jpg"
-                  alt="Or Nuri - Tech Leader & AI Expert"
+                  alt={UI.portraitAlt}
                   fill
                   className="object-cover object-[center_18%]"
                   priority
@@ -111,9 +114,9 @@ export default function HeroSection() {
         <a
           href="#about"
           className="group flex flex-col items-center justify-center gap-2 min-w-11 min-h-11 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
-          aria-label="Scroll to content"
+          aria-label={UI.scrollToContent}
         >
-          <span className="hidden sm:block text-xs font-medium tracking-wide">Scroll to explore</span>
+          <span className="hidden sm:block text-xs font-medium tracking-wide">{UI.scrollToExplore}</span>
           <span className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--color-border)] bg-white/70 shadow-[var(--shadow-soft)] group-hover:border-[var(--color-border-strong)] transition-colors scroll-cue">
             <Icon name="arrowDown" className="w-4 h-4" />
           </span>

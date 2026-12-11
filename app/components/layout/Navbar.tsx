@@ -2,12 +2,31 @@
 
 import { useState, useEffect, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { NAV_ITEMS, SITE_CONFIG, HERO_CONTENT } from "@/app/lib/constants";
+import { useContent } from "@/app/lib/i18n";
 import { cn, scrollToElement } from "@/app/lib/utils";
 import { useIsMobile } from "@/app/hooks/useMediaQuery";
 import Button from "@/app/components/ui/Button";
 
+/** Link to the same page in the other language. A plain link, so it works without JS and crawlers follow it. */
+function LanguageSwitch() {
+  const { UI } = useContent();
+  const { label, href, lang, ariaLabel } = UI.languageSwitch;
+  return (
+    <a
+      href={href}
+      hrefLang={lang}
+      lang={lang}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      className="inline-flex items-center justify-center h-9 min-w-11 px-3 rounded-full border border-[var(--color-border)] bg-white/70 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)] hover:bg-white transition-colors"
+    >
+      {label}
+    </a>
+  );
+}
+
 export default function Navbar() {
+  const { NAV_ITEMS, SITE_CONFIG, HERO_CONTENT, UI } = useContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -40,7 +59,7 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        aria-label="Main"
+        aria-label={UI.mainNav}
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 border-b",
           solid
@@ -79,12 +98,14 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Right: primary action (keeps the grid balanced below lg) */}
-            <div className="lg:hidden" />
-            <div className="hidden lg:flex justify-end">
-              <Button variant="primary" size="sm" href="#contact">
-                {HERO_CONTENT.cta.primary}
-              </Button>
+            {/* End: language switch and primary action */}
+            <div className="flex items-center justify-end gap-2">
+              <LanguageSwitch />
+              <span className="hidden lg:inline-flex">
+                <Button variant="primary" size="sm" href="#contact">
+                  {HERO_CONTENT.cta.primary}
+                </Button>
+              </span>
             </div>
           </div>
 
@@ -99,11 +120,14 @@ export default function Navbar() {
               {SITE_CONFIG.name}
             </a>
 
+            <div className="flex items-center gap-1">
+            <LanguageSwitch />
             {/* Mobile Menu Button */}
             <button
-              className="-mr-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-[var(--color-bg-tertiary)] transition-colors"
+              type="button"
+              className="-me-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-[var(--color-bg-tertiary)] transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={UI.toggleMenu}
               aria-expanded={isMobileMenuOpen}
             >
               <svg
@@ -123,6 +147,7 @@ export default function Navbar() {
                 )}
               </svg>
             </button>
+            </div>
           </div>
         </div>
 
@@ -142,7 +167,7 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={(event) => handleNavClick(event, item.href)}
-                    className="flex items-center w-full h-12 px-4 text-left text-base font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)] rounded-xl transition-colors"
+                    className="flex items-center w-full h-12 px-4 text-start text-base font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)] rounded-xl transition-colors"
                   >
                     {item.label}
                   </a>

@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { EXPERIENCE_TIMELINE } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
+import type { SiteContent } from '@/app/lib/content';
 import { timelineItem, staggerContainer } from '@/app/lib/animations';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
 
-function ExperienceCard({ item }: { item: typeof EXPERIENCE_TIMELINE[number] }) {
+function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][number] }) {
+  const { UI } = useContent();
   const [expanded, setExpanded] = useState(false);
   const hasAchievements = item.achievements && item.achievements.length > 0;
   const listId = `achievements-${item.id}`;
@@ -20,7 +22,7 @@ function ExperienceCard({ item }: { item: typeof EXPERIENCE_TIMELINE[number] }) 
           <div className="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-white ring-1 ring-[var(--color-border)] flex items-center justify-center">
             <img
               src={item.logo}
-              alt={`${item.company} logo`}
+              alt={UI.logoAlt(item.company)}
               className={item.logo.endsWith('.svg') ? 'w-full h-full object-contain p-1.5' : 'w-full h-full object-cover'}
               loading="lazy"
               width="48"
@@ -77,12 +79,13 @@ function ExperienceCard({ item }: { item: typeof EXPERIENCE_TIMELINE[number] }) 
             )}
           </AnimatePresence>
           <button
+            type="button"
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
             aria-controls={listId}
-            className="group mt-5 inline-flex items-center gap-1.5 h-9 -ml-1 px-1 rounded-lg text-sm font-semibold text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
+            className="group mt-5 inline-flex items-center gap-1.5 h-9 -ms-1 px-1 rounded-lg text-sm font-semibold text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
           >
-            {expanded ? 'Show less' : 'Show more'}
+            {expanded ? UI.showLess : UI.showMore}
             <Icon
               name="chevronDown"
               strokeWidth={2.25}
@@ -96,6 +99,7 @@ function ExperienceCard({ item }: { item: typeof EXPERIENCE_TIMELINE[number] }) 
 }
 
 export default function ExperienceTimeline() {
+  const { EXPERIENCE_TIMELINE, UI } = useContent();
   return (
     <section
       id="experience"
@@ -108,11 +112,11 @@ export default function ExperienceTimeline() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
         >
-          <SectionHeading title="Experience" className="mb-12 md:mb-16" />
+          <SectionHeading title={UI.experienceTitle} className="mb-12 md:mb-16" />
 
           {/* Timeline */}
           {/* The vertical line is the list's ::before */}
-          <ol className="relative space-y-6 md:space-y-8 before:content-[''] before:absolute before:left-[7px] md:before:left-[167.5px] before:top-8 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-[var(--color-accent-secondary)]/50 before:via-[var(--color-border-strong)] before:to-transparent">
+          <ol className="relative space-y-6 md:space-y-8 before:content-[''] before:absolute before:start-[7px] md:before:start-[167.5px] before:top-8 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-[var(--color-accent-secondary)]/50 before:via-[var(--color-border-strong)] before:to-transparent">
               {EXPERIENCE_TIMELINE.map((item, index) => (
                 <motion.li
                   key={item.id}
@@ -120,7 +124,7 @@ export default function ExperienceTimeline() {
                   className="relative grid grid-cols-[16px_1fr] md:grid-cols-[136px_64px_1fr] items-start gap-x-4 md:gap-x-0"
                 >
                   {/* Year, desktop only (mobile shows it inside the card) */}
-                  <div className="hidden md:block pt-7 pr-6 text-right text-sm font-medium tabular-nums text-[var(--color-text-muted)]">
+                  <div className="hidden md:block pt-7 pe-6 text-end text-sm font-medium tabular-nums text-[var(--color-text-muted)]">
                     {item.year}
                   </div>
 

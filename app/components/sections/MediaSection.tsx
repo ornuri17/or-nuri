@@ -1,12 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MEDIA_COVERAGE } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
 
 export default function MediaSection() {
+  const { MEDIA_COVERAGE, UI } = useContent();
   return (
     <section
       id="media"
@@ -57,12 +58,12 @@ export default function MediaSection() {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-2.5 h-10 pl-2 pr-3.5 rounded-full bg-white border border-[var(--color-border)] text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-lift)]"
+                          className="group inline-flex items-center gap-2.5 h-10 ps-2 pe-3.5 rounded-full bg-white border border-[var(--color-border)] text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-lift)]"
                         >
                           <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[var(--color-bg-secondary)] ring-1 ring-[var(--color-border)] overflow-hidden">
                             <img
                               src={`https://www.google.com/s2/favicons?domain=${domain}&sz=32`}
-                              alt={`${link.outlet} favicon`}
+                              alt={UI.faviconAlt(link.outlet)}
                               className="w-4 h-4"
                             />
                           </span>
@@ -70,7 +71,7 @@ export default function MediaSection() {
                           <Icon
                             name="arrowUpRight"
                             strokeWidth={2}
-                            className="w-3.5 h-3.5 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent-secondary)] transition-colors"
+                            className="w-3.5 h-3.5 rtl:-scale-x-100 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent-secondary)] transition-colors"
                           />
                         </a>
                       );

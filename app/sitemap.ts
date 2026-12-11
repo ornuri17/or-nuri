@@ -11,7 +11,18 @@ const APP_DIR = path.join(process.cwd(), 'app');
 /** Per-route overrides; any page not listed here gets the defaults. */
 const ROUTE_OPTIONS: Record<string, Partial<MetadataRoute.Sitemap[number]>> = {
   '/': { changeFrequency: 'monthly', priority: 1 },
+  '/he/': { changeFrequency: 'monthly', priority: 0.9 },
   '/for-bots/': { changeFrequency: 'monthly', priority: 0.9 },
+};
+
+/** The homepage exists in English and Hebrew; each entry lists both (hreflang in the sitemap). */
+const HOME_LANGUAGES = {
+  en: `${SITE_CONFIG.url}/`,
+  he: `${SITE_CONFIG.url}/he/`,
+};
+const LANGUAGE_ALTERNATES: Record<string, Partial<MetadataRoute.Sitemap[number]>> = {
+  '/': { alternates: { languages: HOME_LANGUAGES } },
+  '/he/': { alternates: { languages: HOME_LANGUAGES } },
 };
 
 /**
@@ -59,5 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
       ...ROUTE_OPTIONS[route],
+      ...LANGUAGE_ALTERNATES[route],
     }));
 }

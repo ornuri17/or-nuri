@@ -76,11 +76,16 @@ npm run dev
 
 ## 📝 Content Management
 
-All website content is centralized in `app/lib/constants.ts`. To update content:
+All website content is centralized in `app/lib/constants.ts` (English, at `/`) and `app/lib/constants.he.ts` (Hebrew, at `/he/`). To update content:
 
-1. Edit the constants file
+1. Edit the English constants file, and the same fact in the Hebrew file
 2. Save and rebuild
 3. Deploy
+
+The Hebrew file has the same shape as the English one, so TypeScript fails the build if a field is missing.
+Components read the current language's content with `useContent()` from `app/lib/i18n.tsx`.
+After `next build`, `scripts/localize-html.mjs` sets `lang="he" dir="rtl"` on the Hebrew page's HTML.
+AI agents get both languages: `llms.txt`, `llms-full.txt`, `/for-bots` and the markdown served at `/` each include a Hebrew section.
 
 Key content sections:
 - `SITE_CONFIG` - Site metadata and contact info

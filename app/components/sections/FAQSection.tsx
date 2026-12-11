@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FAQ_CONTENT } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { FAQ_CONTENT } = useContent();
 
   return (
     <section
@@ -38,7 +39,7 @@ export default function FAQSection() {
                     <button
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="group w-full flex items-start justify-between gap-5 px-5 sm:px-7 py-5 sm:py-6 text-left transition-colors hover:bg-[var(--color-bg-secondary)] focus-visible:outline-offset-[-3px]"
+                      className="group w-full flex items-start justify-between gap-5 px-5 sm:px-7 py-5 sm:py-6 text-start transition-colors hover:bg-[var(--color-bg-secondary)] focus-visible:outline-offset-[-3px]"
                       aria-expanded={isOpen}
                       aria-controls={answerId}
                     >
@@ -66,7 +67,7 @@ export default function FAQSection() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-5 sm:px-7 pb-6 pr-14 sm:pr-16 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
+                      <p className="px-5 sm:px-7 pb-6 pe-14 sm:pe-16 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
                         {item.answer}
                       </p>
                     </div>

@@ -68,10 +68,11 @@ export const AEO_QA: QA[] = [
 ];
 
 /** schema.org FAQPage built from a visible Q&A list. */
-export function faqPageSchema(id: string, items: QA[]) {
+export function faqPageSchema(id: string, items: QA[], inLanguage = 'en') {
   return {
     '@type': 'FAQPage',
     '@id': id,
+    inLanguage,
     mainEntity: items.map(({ q, a }) => ({
       '@type': 'Question',
       name: q,
