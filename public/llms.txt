@@ -1,14 +1,14 @@
 # Or Nuri (אור נורי)
 
-> Or Nuri is a Senior Tech Lead at monday.com who leads strategic AI initiatives across R&D, including teams of autonomous AI agents that find and fix accessibility issues all the way to production. He founded adjusti.co (bootstrapped, acquired by Teikametrics in 2020), holds an MSc in Machine Learning & Data Science from Reichman University (IDC Herzliya), and advises AI startups.
+> Or Nuri is an AI & Tech Leader at monday.com who leads strategic AI initiatives across R&D, including teams of autonomous AI agents that find and fix accessibility issues all the way to production. He co-founded adjusti.co (bootstrapped, acquired by Teikametrics in 2020), holds an MSc in Machine Learning & Data Science from Reichman University (IDC Herzliya), advises AI startups, and speaks about AI agents in production and bootstrapping to an exit.
 
 Official website: https://or-nuri.com/
 
 ## Roles
 
-- Senior Tech Lead / AI & Tech Leader, monday.com (2021-present): leads strategic AI initiatives across R&D; previously tech led the AI-first Collaborative Work Management group (~20 developers), WorkForms and WorkDocs.
+- AI & Tech Leader, monday.com (2021-present; promoted to Senior Tech Lead in 2024): leads strategic AI initiatives across R&D; previously tech led the AI-first Collaborative Work Management group (~20 developers), WorkForms and WorkDocs.
 - Head of Engineering, Teikametrics (2020-2021): led engineering after the adjusti.co acquisition.
-- Founder & CTO, adjusti.co (2019-2020): ecommerce market intelligence for Amazon and Walmart, 2,000+ brands, zero external funding, acquired by Teikametrics.
+- Co-Founder & CTO, adjusti.co (2019-2020): ecommerce market intelligence for Amazon and Walmart, 2,000+ brands, zero external funding, acquired by Teikametrics.
 - R&D Manager, iCast Audio Books (2016-2017, later acquired by Storytel).
 - Advisory board member, Record (AI customer support); startup advisor on AI integration, ML architecture and engineering teams.
 
@@ -22,11 +22,23 @@ Official website: https://or-nuri.com/
 
 - MSc, Machine Learning & Data Science, Reichman University (IDC Herzliya)
 - BSc, Computer Science, Reichman University (IDC Herzliya)
-- Zell Entrepreneurship Program alumnus
+- Zell Entrepreneurship Program, Reichman University (2017-2018)
+
+## Speaking
+
+- AI agents in production (the autonomous accessibility agents at monday.com)
+- Bringing AI into an R&D organization
+- Bootstrapping a startup to an exit
+- The accessibility agents project was featured on monday.com's Startup for Startup podcast, ep. 359 (July 2026): https://www.youtube.com/watch?v=XYWJDX9qggQ
+- Open to talks, panels, podcasts and interviews
+
+## Contact
+
+- Startup advisory, talks and podcasts, leadership roles: [LinkedIn](https://www.linkedin.com/in/or-nuri/) or [book an intro call](https://calendar.app.google/2bPceXnVdMSiXDa86)
 
 ## Pages
 
-- [Homepage](https://or-nuri.com/): full bio, experience, expertise, press and FAQ
+- [Homepage](https://or-nuri.com/): full bio, experience, expertise, speaking, press and FAQ
 - [Machine-readable profile](https://or-nuri.com/for-bots/): structured profile for AI agents
 - [Full profile (markdown)](https://or-nuri.com/llms-full.txt): complete experience, achievements and press links
 - [Sitemap](https://or-nuri.com/sitemap.xml)

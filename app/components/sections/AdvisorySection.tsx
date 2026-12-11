@@ -9,7 +9,6 @@ import Badge from '@/app/components/ui/Badge';
 import Button from '@/app/components/ui/Button';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
-import { scrollToElement } from '@/app/lib/utils';
 
 export default function AdvisorySection() {
   return (
@@ -94,7 +93,7 @@ export default function AdvisorySection() {
 
           {/* CTA */}
           <motion.div variants={fadeInUp} className="pt-6 text-center">
-            <Button variant="primary" size="lg" onClick={() => scrollToElement('contact')}>
+            <Button variant="primary" size="lg" href="#contact">
               Let&apos;s Discuss Your Startup
               <Icon name="arrowRight" strokeWidth={2} className="w-4 h-4" />
             </Button>

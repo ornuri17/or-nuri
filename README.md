@@ -1,6 +1,6 @@
 # or-nuri.com
 
-Modern, minimalist personal website for Or Nuri - Senior Tech Lead at monday.com, entrepreneur, and startup advisor.
+Modern, minimalist personal website for Or Nuri - AI & Tech Leader at monday.com, entrepreneur, and startup advisor.
 
 ## 🚀 Tech Stack
 

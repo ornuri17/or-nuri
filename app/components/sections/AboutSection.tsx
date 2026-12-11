@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ABOUT_CONTENT } from '@/app/lib/constants';
+import { motion } from 'framer-motion';
+import { ABOUT_CONTENT, EDUCATION } from '@/app/lib/constants';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
@@ -37,43 +37,38 @@ export default function AboutSection() {
 
           {/* Paragraphs: left-aligned in a comfortable reading measure */}
           <motion.div variants={fadeInUp} className="max-w-2xl mx-auto">
-            <AnimatePresence initial={false} mode="wait">
-              {!expanded ? (
-                <motion.div
-                  key="summary"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <p className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)]">
-                    {ABOUT_CONTENT.summary}
+            {/* Both versions are always in the HTML so crawlers and answer engines
+                read the full story; the button only switches which one is shown. */}
+            <p
+              hidden={expanded}
+              className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)]"
+            >
+              {ABOUT_CONTENT.summary}
+            </p>
+            <div
+              id="about-full"
+              className={`about-full grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+              }`}
+              inert={!expanded}
+            >
+              <div className="overflow-hidden space-y-6">
+                {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)]"
+                  >
+                    {paragraph}
                   </p>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="paragraphs"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="space-y-6"
-                >
-                  {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
-                    <p
-                      key={index}
-                      className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)]"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+                ))}
+              </div>
+            </div>
 
             <button
+              type="button"
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
+              aria-controls="about-full"
               className="group mt-6 inline-flex items-center gap-2 h-10 pl-4 pr-3 rounded-full border border-[var(--color-border)] bg-white text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] hover:border-[var(--color-border-strong)] transition-colors"
             >
               {expanded ? 'Summarize' : 'Elaborate'}
@@ -85,6 +80,30 @@ export default function AboutSection() {
                 />
               </span>
             </button>
+
+            {/* Education (Zell moved here from the experience timeline) */}
+            <div className="mt-10">
+              <h3 className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.14em]">
+                Education
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {EDUCATION.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]"
+                  >
+                    <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-secondary)] ring-1 ring-inset ring-blue-100">
+                      <Icon name="check" strokeWidth={2.5} className="w-3 h-3" />
+                    </span>
+                    <span>
+                      <span className="font-semibold text-[var(--color-text-primary)]">{item.title}</span>
+                      {' · '}
+                      {item.institution}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
 
           {/* Company Logos */}
