@@ -9,7 +9,6 @@ import Icon from "@/app/components/ui/Icon";
 
 export default function HeroSection() {
   const { HERO_CONTENT, UI } = useContent();
-  const altName = HERO_CONTENT.altName;
   const roles = HERO_CONTENT.subheadline.split("|").map((role) => role.trim());
 
   return (
@@ -23,8 +22,7 @@ export default function HeroSection() {
       <div className="flex-1 flex items-center max-w-6xl mx-auto px-6 sm:px-8 py-[clamp(1rem,3svh,2.5rem)] sm:py-16 w-full">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-[clamp(1.5rem,4.5svh,3rem)] sm:gap-10 lg:gap-16 items-center w-full">
           {/* Left side - Content */}
-          {/* Physical alignment, so the other-language name below (its own dir) lines up with the rest */}
-          <div className="text-center lg:text-left lg:rtl:text-right">
+          <div className="text-center lg:text-start">
             <motion.div
               variants={fadeInUp}
               initial="hidden"
@@ -33,13 +31,6 @@ export default function HeroSection() {
             >
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.045em] leading-[1.02] text-[var(--color-text-primary)]">
                 {HERO_CONTENT.headline}
-                <span
-                  lang={altName.lang}
-                  dir={altName.lang === "he" ? "rtl" : "ltr"}
-                  className="block mt-2 text-2xl sm:text-3xl lg:text-[2rem] font-medium tracking-normal leading-tight text-[var(--color-text-secondary)]"
-                >
-                  {altName.text}
-                </span>
               </h1>
               <p className="text-xl sm:text-2xl lg:text-[1.75rem] font-medium tracking-[-0.02em] leading-[1.35] text-[var(--color-text-primary)]/85 max-w-xl mx-auto lg:mx-0">
                 {HERO_CONTENT.tagline}

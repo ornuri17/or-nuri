@@ -38,7 +38,6 @@ export const HE: SiteContent = {
 
   HERO_CONTENT: {
     headline: 'אור נורי',
-    altName: { text: 'Or Nuri', lang: 'en' },
     tagline: 'אני בונה סוכני AI אוטונומיים שעובדים יחד ומעלים עבודה אמיתית לפרודקשן.',
     subheadline: `${JOB_TITLE_HE} | יזם | יועץ לסטארטאפים | מרצה`,
     cta: {

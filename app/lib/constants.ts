@@ -21,8 +21,6 @@ export const SITE_CONFIG = {
 
 export const HERO_CONTENT = {
   headline: 'Or Nuri',
-  /** The name in the page's other language, shown under the headline. */
-  altName: { text: 'אור נורי', lang: 'he' },
   tagline: 'I build autonomous AI agents that collaborate - and ship real work to production.',
   subheadline: `${JOB_TITLE} | Founder | Startup Advisor | Speaker`,
   cta: {
