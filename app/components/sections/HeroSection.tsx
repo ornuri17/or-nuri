@@ -92,7 +92,7 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Portrait: the studio backdrop dissolves into the page */}
+          {/* Portrait: a framed studio print with a hairline edge */}
           <motion.div
             initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -101,12 +101,12 @@ export default function HeroSection() {
             className="relative order-first lg:order-last"
           >
             <div className="relative mx-auto w-[clamp(9.5rem,calc(42svh-9rem),15rem)] sm:w-64 lg:w-full lg:max-w-[26rem]">
-              <div className="portrait-fade relative aspect-[2/3]">
+              <div className="portrait-frame relative aspect-[2/3] overflow-hidden rounded-[1.75rem]">
                 <Image
                   src="/images/or-nuri-professional.jpg"
                   alt={UI.portraitAlt}
                   fill
-                  className="object-cover object-top saturate-[0.92]"
+                  className="object-cover object-top saturate-[0.9] brightness-[0.94]"
                   priority
                   sizes="(max-width: 640px) 15rem, (max-width: 1024px) 16rem, 26rem"
                 />
