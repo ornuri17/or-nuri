@@ -54,7 +54,7 @@ export default function ContactSection() {
       {/* Glow */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(52rem_30rem_at_50%_0%,rgba(216,188,143,0.12),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(48rem_26rem_at_50%_24%,rgba(216,188,143,0.1),transparent_70%)]"
       />
       <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
