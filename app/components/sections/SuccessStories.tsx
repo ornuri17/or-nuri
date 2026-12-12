@@ -32,7 +32,7 @@ export default function SuccessStories() {
                   {/* Soft corner glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -end-24 w-56 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(216,188,143,0.07),transparent)]"
+                    className="pointer-events-none absolute -top-24 -end-24 w-56 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(201,164,108,0.12),transparent)]"
                   />
                   <div className="relative flex flex-col h-full">
                     <div className="space-y-4 flex-grow">

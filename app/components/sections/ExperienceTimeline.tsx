@@ -134,8 +134,8 @@ export default function ExperienceTimeline() {
                       aria-hidden="true"
                       className={`relative z-10 block w-[15px] h-[15px] rounded-full border-[3px] border-[var(--color-bg-secondary)] ${
                         index === 0
-                          ? 'bg-[var(--color-accent)] shadow-[0_0_0_4px_rgba(216,188,143,0.15)]'
-                          : 'bg-[#3a3a3e]'
+                          ? 'bg-[var(--color-accent)] shadow-[0_0_0_4px_rgba(138,106,59,0.15)]'
+                          : 'bg-[#cfc7b8]'
                       }`}
                     />
                   </div>

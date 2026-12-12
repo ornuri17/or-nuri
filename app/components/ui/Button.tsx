@@ -31,11 +31,11 @@ export default function Button({
 
   const variantStyles = {
     primary:
-      "bg-[var(--color-accent)] text-[var(--color-accent-ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-[var(--color-accent-hover)]",
+      "bg-[var(--color-text-primary)] text-[var(--color-bg-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:bg-black",
     secondary:
-      "bg-[var(--color-text-primary)] text-[var(--color-bg-primary)] hover:bg-white",
+      "bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]",
     outline:
-      "bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04]",
+      "bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-secondary)] hover:bg-black/[0.04]",
   };
 
   const sizeStyles = {

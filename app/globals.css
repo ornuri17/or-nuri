@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette: warm off-black ground, bone ink, one champagne accent */
-  --color-bg-primary: #0b0b0c;
-  --color-bg-secondary: #0f0f11;
-  --color-bg-tertiary: #18181b;
+  /* Palette: warm ivory ground, ink type, one bronze accent */
+  --color-bg-primary: #f7f4ee;
+  --color-bg-secondary: #f1ede5;
+  --color-bg-tertiary: #e9e4da;
 
-  --color-surface: #131315;
-  --color-surface-raised: #1a1a1d;
+  --color-surface: #fdfbf7;
+  --color-surface-raised: #ffffff;
 
-  --color-text-primary: #f2efe9;
-  --color-text-secondary: #aaa59d;
-  --color-text-muted: #85807a;
+  --color-text-primary: #1a1814;
+  --color-text-secondary: #5a544b;
+  --color-text-muted: #736c61;
 
-  --color-accent: #d8bc8f;
-  --color-accent-hover: #e6cda5;
-  --color-accent-ink: #17130d;
-  --color-accent-soft: rgba(216, 188, 143, 0.1);
-  --color-accent-line: rgba(216, 188, 143, 0.28);
+  --color-accent: #8a6a3b;
+  --color-accent-hover: #73572f;
+  --color-accent-ink: #fffaf2;
+  --color-accent-soft: rgba(138, 106, 59, 0.08);
+  --color-accent-line: rgba(138, 106, 59, 0.28);
 
-  /* Older names, kept so nothing falls back to the light theme */
-  --color-accent-primary: #f2efe9;
-  --color-accent-primary-hover: #ffffff;
-  --color-accent-secondary: #d8bc8f;
-  --color-accent-secondary-hover: #e6cda5;
+  /* Older names, kept so every component follows the same palette */
+  --color-accent-primary: #1a1814;
+  --color-accent-primary-hover: #000000;
+  --color-accent-secondary: #8a6a3b;
+  --color-accent-secondary-hover: #73572f;
 
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.16);
-  --color-divider: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(26, 24, 20, 0.09);
+  --color-border-strong: rgba(26, 24, 20, 0.18);
+  --color-divider: rgba(26, 24, 20, 0.06);
 
   /* Typography */
   --font-sans:
@@ -37,9 +37,9 @@
   --spacing-section: 5rem; /* 80px */
   --spacing-section-lg: 7.5rem; /* 120px */
 
-  /* Depth: on a dark ground, a top highlight reads better than a drop shadow */
-  --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  /* Depth: soft, warm shadows on a light ground */
+  --shadow-soft: 0 1px 2px rgba(26, 24, 20, 0.04);
+  --shadow-lift: 0 1px 2px rgba(26, 24, 20, 0.04), 0 24px 48px -24px rgba(26, 24, 20, 0.18);
 }
 
 * {
@@ -47,7 +47,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   background: var(--color-bg-primary);
   scroll-behavior: smooth;
   scroll-padding-top: 4rem; /* 64px - exactly matches navbar h-16 */
@@ -89,7 +89,7 @@ body {
 }
 
 ::selection {
-  background: rgba(216, 188, 143, 0.28);
+  background: rgba(138, 106, 59, 0.2);
   color: var(--color-text-primary);
 }
 
@@ -118,7 +118,7 @@ body {
   top: 0.75rem;
 }
 
-/* Section heading accent: a short champagne hairline */
+/* Section heading accent: a short bronze hairline */
 .section-kicker {
   display: block;
   width: 2rem;
@@ -126,14 +126,14 @@ body {
   background: var(--color-accent);
 }
 
-/* Film grain over the whole page: keeps the dark ground from looking flat */
+/* Film grain over the whole page: gives the ivory ground a paper feel */
 .grain::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -146,25 +146,25 @@ body {
   min-height: 100svh;
 }
 
-/* Hero ground: one warm light from above, falling off into the dark */
+/* Hero ground: one warm light from above, falling off into the ivory */
 .hero-backdrop {
   background:
-    radial-gradient(56rem 36rem at 72% 8%, rgba(216, 188, 143, 0.09), transparent 62%),
+    radial-gradient(56rem 36rem at 72% 8%, rgba(201, 164, 108, 0.16), transparent 62%),
     var(--color-bg-primary);
 }
 
 /* The light that follows the pointer (position set from HeroSection) */
 .hero-light {
-  background: radial-gradient(38rem 28rem at var(--light-x, 70%) var(--light-y, 30%), rgba(216, 188, 143, 0.1), transparent 65%);
+  background: radial-gradient(38rem 28rem at var(--light-x, 70%) var(--light-y, 30%), rgba(201, 164, 108, 0.16), transparent 65%);
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
   mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
 }
 
-/* The studio portrait: framed like a print, a hairline edge and a soft drop into the dark */
+/* The studio portrait: framed like a print, a hairline edge and a soft warm shadow */
 .portrait-frame {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 40px 80px -30px rgba(0, 0, 0, 0.85);
+    0 0 0 1px rgba(26, 24, 20, 0.08),
+    0 40px 80px -36px rgba(60, 44, 20, 0.35);
 }
 .portrait-frame::after {
   content: "";
@@ -172,8 +172,7 @@ body {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent 62%, rgba(11, 11, 12, 0.35));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
 /* Respect reduced motion preferences */

@@ -58,7 +58,7 @@ export default function MediaSection() {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-2.5 h-10 ps-2 pe-3.5 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] transition-[border-color,background-color] duration-200 hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04]"
+                          className="group inline-flex items-center gap-2.5 h-10 ps-2 pe-3.5 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] transition-[border-color,background-color] duration-200 hover:border-[var(--color-text-secondary)] hover:bg-black/[0.04]"
                         >
                           <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white ring-1 ring-white/10 overflow-hidden">
                             <img

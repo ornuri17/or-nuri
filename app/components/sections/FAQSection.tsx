@@ -43,7 +43,7 @@ export default function FAQSection() {
                       aria-expanded={isOpen}
                       aria-controls={answerId}
                     >
-                      <span className="text-base sm:text-lg font-medium tracking-[-0.01em] leading-snug text-[var(--color-text-primary)] group-hover:text-white transition-colors">
+                      <span className="text-base sm:text-lg font-medium tracking-[-0.01em] leading-snug text-[var(--color-text-primary)] group-hover:text-black transition-colors">
                         {item.question}
                       </span>
                       <span

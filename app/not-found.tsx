@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="min-h-screen w-full flex flex-col">
-      <header className="border-b border-[var(--color-border)] bg-[#0b0b0c]/75 backdrop-blur-xl">
+      <header className="border-b border-[var(--color-border)] bg-[#f7f4ee]/80 backdrop-blur-xl">
         <nav aria-label="Main" className="max-w-6xl mx-auto w-full px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
@@ -30,7 +30,7 @@ export default function NotFound() {
               <li key={item.href}>
                 <a
                   href={`/${item.href}`}
-                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-black/[0.04] transition-colors whitespace-nowrap"
                 >
                   {item.label}
                 </a>

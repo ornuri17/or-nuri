@@ -18,7 +18,7 @@ function LanguageSwitch() {
       lang={lang}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="inline-flex items-center justify-center h-9 min-w-11 px-3 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04] transition-colors"
+      className="inline-flex items-center justify-center h-9 min-w-11 px-3 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] hover:border-[var(--color-text-secondary)] hover:bg-black/[0.04] transition-colors"
     >
       {label}
     </a>
@@ -63,7 +63,7 @@ export default function Navbar() {
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 border-b",
           solid
-            ? "bg-[#0b0b0c]/75 backdrop-blur-xl backdrop-saturate-150 border-[var(--color-border)]"
+            ? "bg-[#f7f4ee]/80 backdrop-blur-xl backdrop-saturate-150 border-[var(--color-border)]"
             : "bg-transparent border-transparent",
         )}
         initial={{ opacity: 0, y: -8 }}
@@ -91,7 +91,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={(event) => handleNavClick(event, item.href)}
-                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-black/[0.04] transition-colors whitespace-nowrap"
                 >
                   {item.label}
                 </a>
@@ -125,7 +125,7 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <button
               type="button"
-              className="-me-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-white/[0.06] transition-colors"
+              className="-me-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/[0.05] transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={UI.toggleMenu}
               aria-expanded={isMobileMenuOpen}
@@ -167,7 +167,7 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={(event) => handleNavClick(event, item.href)}
-                    className="flex items-center w-full h-12 px-4 text-start text-base font-medium text-[var(--color-text-primary)] hover:bg-white/[0.05] rounded-xl transition-colors"
+                    className="flex items-center w-full h-12 px-4 text-start text-base font-medium text-[var(--color-text-primary)] hover:bg-black/[0.04] rounded-xl transition-colors"
                   >
                     {item.label}
                   </a>

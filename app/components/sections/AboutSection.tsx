@@ -70,10 +70,10 @@ export default function AboutSection() {
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
               aria-controls="about-full"
-              className="group mt-8 inline-flex items-center gap-2 h-10 ps-4 pe-3 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04] transition-colors"
+              className="group mt-8 inline-flex items-center gap-2 h-10 ps-4 pe-3 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] hover:border-[var(--color-text-secondary)] hover:bg-black/[0.04] transition-colors"
             >
               {expanded ? UI.summarize : UI.elaborate}
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/[0.06] text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)] transition-colors">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-black/[0.05] text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)] transition-colors">
                 <Icon
                   name="chevronDown"
                   strokeWidth={2.25}

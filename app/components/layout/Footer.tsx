@@ -19,7 +19,7 @@ export default function Footer() {
               href={SITE_CONFIG.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center w-10 h-10 rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white/[0.06] transition-colors"
+              className="flex items-center justify-center w-10 h-10 rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-black/[0.05] transition-colors"
               aria-label="LinkedIn"
             >
               <svg
@@ -34,7 +34,7 @@ export default function Footer() {
 
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="flex items-center justify-center w-10 h-10 rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white/[0.06] transition-colors"
+              className="flex items-center justify-center w-10 h-10 rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-black/[0.05] transition-colors"
               aria-label={UI.contactEmail}
             >
               <svg

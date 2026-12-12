@@ -14,7 +14,7 @@ export default function Badge({
   className,
 }: BadgeProps) {
   const variantStyles = {
-    default: 'bg-white/[0.03] text-[var(--color-text-secondary)] border-[var(--color-border)]',
+    default: 'bg-black/[0.02] text-[var(--color-text-secondary)] border-[var(--color-border)]',
     primary: 'bg-[var(--color-accent)] text-[var(--color-accent-ink)] border-transparent',
     secondary: 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent-line)]',
   };

@@ -10,8 +10,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0b0b0c',
-  colorScheme: 'dark',
+  themeColor: '#f7f4ee',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({
