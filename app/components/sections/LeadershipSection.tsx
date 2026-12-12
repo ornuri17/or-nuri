@@ -1,13 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { LEADERSHIP_PILLARS } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import Card from '@/app/components/ui/Card';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import { IconTile } from '@/app/components/ui/Icon';
 
 export default function LeadershipSection() {
+  const { LEADERSHIP_PILLARS, UI } = useContent();
   return (
     <section
       id="leadership"
@@ -22,8 +23,8 @@ export default function LeadershipSection() {
           className="space-y-12 md:space-y-16"
         >
           <SectionHeading
-            title="Leadership Philosophy"
-            description="Three principles that guide my approach to building products and leading teams"
+            title={UI.leadership.title}
+            description={UI.leadership.description}
           />
 
           {/* Pillars */}

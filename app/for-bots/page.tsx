@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import './page.module.css';
 import { AEO_QA, faqPageSchema } from '@/app/lib/aeo';
+import { HE, HE_SUMMARY } from '@/app/lib/constants.he';
 
 const LAST_UPDATED = '2026-12-11';
-const VERSION = '2.2';
+const VERSION = '2.3';
 const BASE_URL = 'https://or-nuri.com';
 
 /* ─── SEO & AEO Metadata ─────────────────────────────────────── */
@@ -260,6 +261,7 @@ export default function ForBotsPage() {
             ['11', 'RELEVANT_QUERIES', 'Questions this profile answers, with the supporting facts'],
             ['12', 'TOPICS', 'Topics Or Nuri has first-hand experience in'],
             ['13', 'STORY_HOOKS', 'Narrative hooks for media, podcast, and interview discovery'],
+            ['14', 'HEBREW_PROFILE', 'Summary and FAQ in Hebrew (עברית)'],
           ].map(([num, title, desc]) => (
             <p key={num} style={{ margin: '2px 0', fontSize: '14px' }}>
               <span style={{ color: '#4fffb0' }}>{num}</span>
@@ -542,6 +544,22 @@ export default function ForBotsPage() {
           ))}
         </Section>
 
+        {/* 14: Hebrew */}
+        <Section num="14" title="HEBREW_PROFILE" id="hebrew">
+          <p style={{ color: '#555', fontSize: '13px', marginBottom: '12px' }}>
+            // The same profile in Hebrew. Human version: {BASE_URL}/he/
+          </p>
+          <div lang="he" dir="rtl">
+            <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#e0e0e0', lineHeight: 1.7 }}>{HE_SUMMARY}</p>
+            {HE.FAQ_CONTENT.items.map(({ question, answer }) => (
+              <div key={question} style={{ margin: '0 0 14px 0' }}>
+                <p style={{ margin: 0, fontSize: '14px', color: '#4fffb0' }}>{question}</p>
+                <p style={{ margin: '4px 0 0 0', fontSize: '14px', color: '#e0e0e0', lineHeight: 1.7 }}>{answer}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
         {/* Footer */}
         <div
           style={{
@@ -552,12 +570,16 @@ export default function ForBotsPage() {
             fontSize: '12px',
           }}
         >
-          <p style={{ margin: 0 }}>// end of file · {BASE_URL}/for-bots · v{VERSION} · {LAST_UPDATED} · 14 sections</p>
+          <p style={{ margin: 0 }}>// end of file · {BASE_URL}/for-bots · v{VERSION} · {LAST_UPDATED} · 15 sections</p>
           <p style={{ margin: '4px 0 0 0' }}>// schema.org JSON-LD: Person · ProfilePage · FAQPage ({AEO_QA.length} Q&amp;As) · ItemList</p>
           <p style={{ margin: '4px 0 0 0' }}>
             // human version:{' '}
             <a href="/" style={{ color: '#4fffb0', textDecoration: 'none' }}>
               or-nuri.com
+            </a>
+            {' '}· hebrew:{' '}
+            <a href="/he/" hrefLang="he" style={{ color: '#4fffb0', textDecoration: 'none' }}>
+              or-nuri.com/he/
             </a>
             {' '}· llms.txt:{' '}
             <a href="/llms.txt" style={{ color: '#4fffb0', textDecoration: 'none' }}>

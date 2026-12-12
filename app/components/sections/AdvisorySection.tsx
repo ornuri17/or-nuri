@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ADVISORY_CONTENT } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import Card from '@/app/components/ui/Card';
 import Badge from '@/app/components/ui/Badge';
@@ -11,6 +11,7 @@ import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
 
 export default function AdvisorySection() {
+  const { ADVISORY_CONTENT, UI } = useContent();
   return (
     <section
       id="advisory"
@@ -41,7 +42,7 @@ export default function AdvisorySection() {
                       <div className="relative w-14 h-14 flex-shrink-0 rounded-2xl overflow-hidden bg-white ring-1 ring-[var(--color-border)] shadow-[var(--shadow-soft)]">
                         <Image
                           src={role.logo}
-                          alt={`${role.company} logo`}
+                          alt={UI.logoAlt(role.company)}
                           fill
                           sizes="56px"
                           className="object-cover"
@@ -72,7 +73,7 @@ export default function AdvisorySection() {
             <Card hover={false} className="bg-gradient-to-b from-white to-[var(--color-bg-secondary)]">
               <div className="space-y-6">
                 <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
-                  How I Can Help
+                  {UI.howICanHelp}
                 </h3>
                 <ul className="grid md:grid-cols-2 gap-x-8 gap-y-4">
                   {ADVISORY_CONTENT.focusAreas.map((area) => (
@@ -94,8 +95,8 @@ export default function AdvisorySection() {
           {/* CTA */}
           <motion.div variants={fadeInUp} className="pt-6 text-center">
             <Button variant="primary" size="lg" href="#contact">
-              Let&apos;s Discuss Your Startup
-              <Icon name="arrowRight" strokeWidth={2} className="w-4 h-4" />
+              {UI.advisoryCta}
+              <Icon name="arrowRight" strokeWidth={2} className="w-4 h-4 rtl:-scale-x-100" />
             </Button>
           </motion.div>
         </motion.div>

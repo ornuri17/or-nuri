@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ABOUT_CONTENT, EDUCATION } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
@@ -19,6 +19,7 @@ const ORGANIZATIONS = [
 
 export default function AboutSection() {
   const [expanded, setExpanded] = useState(false);
+  const { ABOUT_CONTENT, EDUCATION, UI } = useContent();
 
   return (
     <section
@@ -69,9 +70,9 @@ export default function AboutSection() {
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
               aria-controls="about-full"
-              className="group mt-6 inline-flex items-center gap-2 h-10 pl-4 pr-3 rounded-full border border-[var(--color-border)] bg-white text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] hover:border-[var(--color-border-strong)] transition-colors"
+              className="group mt-6 inline-flex items-center gap-2 h-10 ps-4 pe-3 rounded-full border border-[var(--color-border)] bg-white text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] hover:border-[var(--color-border-strong)] transition-colors"
             >
-              {expanded ? 'Summarize' : 'Elaborate'}
+              {expanded ? UI.summarize : UI.elaborate}
               <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent-secondary)] transition-colors">
                 <Icon
                   name="chevronDown"
@@ -84,7 +85,7 @@ export default function AboutSection() {
             {/* Education (Zell moved here from the experience timeline) */}
             <div className="mt-10">
               <h3 className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.14em]">
-                Education
+                {UI.education}
               </h3>
               <ul className="mt-4 space-y-2">
                 {EDUCATION.map((item) => (
@@ -109,11 +110,11 @@ export default function AboutSection() {
           {/* Company Logos */}
           <motion.div variants={fadeInUp} className="pt-4">
             <div className="flex items-center gap-4 mb-8">
-              <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--color-border)]" />
+              <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r rtl:bg-gradient-to-l rtl:bg-gradient-to-r from-transparent to-[var(--color-border)]" />
               <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.14em] text-center">
-                Organizations I&apos;ve worked with
+                {UI.organizations}
               </p>
-              <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--color-border)]" />
+              <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l rtl:bg-gradient-to-r from-transparent to-[var(--color-border)]" />
             </div>
             <ul className="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-7 sm:gap-6 max-w-3xl mx-auto">
               {ORGANIZATIONS.map((logo) => (

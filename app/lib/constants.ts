@@ -21,7 +21,6 @@ export const SITE_CONFIG = {
 
 export const HERO_CONTENT = {
   headline: 'Or Nuri',
-  hebrewHeadline: 'אור נורי',
   tagline: 'I build autonomous AI agents that collaborate - and ship real work to production.',
   subheadline: `${JOB_TITLE} | Founder | Startup Advisor | Speaker`,
   cta: {
@@ -32,9 +31,9 @@ export const HERO_CONTENT = {
 
 export const ABOUT_CONTENT = {
   title: 'About',
-  summary: "I'm Or Nuri (אור נורי), an AI & Tech Leader at monday.com, where I lead strategic AI initiatives across R&D, embedding AI into the company's processes to improve the product and the company's efficiency. Previously, I co-founded adjusti.co, an ecommerce market intelligence platform acquired by Teikametrics in 2020. I hold an MSc in Machine Learning & Data Science from Reichman University.",
+  summary: "I'm Or Nuri, an AI & Tech Leader at monday.com, where I lead strategic AI initiatives across R&D, embedding AI into the company's processes to improve the product and the company's efficiency. Previously, I co-founded adjusti.co, an ecommerce market intelligence platform acquired by Teikametrics in 2020. I hold an MSc in Machine Learning & Data Science from Reichman University.",
   paragraphs: [
-    "I'm Or Nuri (אור נורי), an AI & Tech Leader at monday.com, where I lead broad, high-impact strategic projects across R&D that embed AI into the company's processes to improve both the product and the company's efficiency. One of them: teams of autonomous AI agents that find accessibility issues in our product and carry each fix all the way to production.",
+    "I'm Or Nuri, an AI & Tech Leader at monday.com, where I lead broad, high-impact strategic projects across R&D that embed AI into the company's processes to improve both the product and the company's efficiency. One of them: teams of autonomous AI agents that find accessibility issues in our product and carry each fix all the way to production.",
     "Before that, I tech led monday.com's Collaborative Work Management group of ~20 developers, an AI-first organization that embeds AI directly into products to actually do the work for monday.com customers and improve collaboration between teams and agents. I specialize in building AI-powered products that scale.",
     "Previously, I co-founded adjusti.co, an ecommerce market intelligence platform that provided insights to help customers make better data-driven decisions. We created comprehensive robust datasets for AI algorithms, achieving best results for AI-based bidders and other optimization systems. adjusti.co was acquired by Teikametrics in 2020.",
     "I hold an MSc in Machine Learning & Data Science and a BSc in Computer Science from Reichman University. I'm also an alumnus of Reichman's Zell Entrepreneurship Program (2017-2018), a selective one-year program where I built and launched adjusti.co.",
@@ -194,7 +193,19 @@ export const EXPERTISE_AREAS = [
   },
 ];
 
-export const SUCCESS_STORIES = [
+export interface SuccessStory {
+  id: string;
+  title: string;
+  metric: string;
+  /** Overrides the metric's default size (for longer metrics). */
+  metricClassName?: string;
+  icon: string;
+  description: string;
+  impact: string;
+  link?: { label: string; url: string };
+}
+
+export const SUCCESS_STORIES: SuccessStory[] = [
   {
     id: 'a11y-agents',
     title: 'AI Accessibility Agents',
@@ -397,3 +408,51 @@ export const NAV_ITEMS = [
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
+
+/** Interface text that isn't part of a content block above. The Hebrew page has its own copy in constants.he.ts. */
+export const UI_TEXT = {
+  skipToContent: 'Skip to content',
+  mainNav: 'Main',
+  toggleMenu: 'Toggle menu',
+  /** Link to the same page in the other language. */
+  languageSwitch: {
+    label: 'עב',
+    href: '/he/',
+    lang: 'he',
+    ariaLabel: 'Hebrew version (עברית)',
+  },
+  portraitAlt: 'Or Nuri - Tech Leader & AI Expert',
+  scrollToContent: 'Scroll to content',
+  scrollToExplore: 'Scroll to explore',
+  elaborate: 'Elaborate',
+  summarize: 'Summarize',
+  education: 'Education',
+  organizations: "Organizations I've worked with",
+  experienceTitle: 'Experience',
+  showMore: 'Show more',
+  showLess: 'Show less',
+  logoAlt: (company: string) => `${company} logo`,
+  faviconAlt: (outlet: string) => `${outlet} favicon`,
+  leadership: {
+    title: 'Leadership Philosophy',
+    description: 'Three principles that guide my approach to building products and leading teams',
+  },
+  expertise: {
+    title: 'Technical Expertise',
+    description: 'A decade of experience across the full technology stack',
+  },
+  successStories: {
+    title: 'Success Stories',
+    description: 'Key achievements that define my journey',
+  },
+  watchEpisode: 'Watch the episode',
+  howICanHelp: 'How I Can Help',
+  advisoryCta: "Let's Discuss Your Startup",
+  contactReasonsLabel: 'Good reasons to reach out',
+  contactEmail: 'Email',
+  contactLinkedIn: 'LinkedIn',
+  connectWithMe: 'Connect with me',
+  letsMeet: "Let's meet",
+  bookIntroCall: 'Book an intro call',
+  rightsReserved: 'All rights reserved.',
+};

@@ -1,13 +1,16 @@
-import { SITE_CONFIG } from '@/app/lib/constants';
+'use client';
+
+import { useContent } from '@/app/lib/i18n';
 
 export default function Footer() {
+  const { SITE_CONFIG, UI } = useContent();
   return (
     <footer className="bg-[var(--color-accent-primary)] border-t border-white/10 py-10">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           {/* Left side - Copyright */}
           <div className="text-slate-400 text-sm">
-            © <time dateTime="2026-01-01">2026</time> {SITE_CONFIG.name}. All rights reserved.
+            © <time dateTime="2026-01-01">2026</time> {SITE_CONFIG.name}. {UI.rightsReserved}
           </div>
 
           {/* Right side - Social Links */}
@@ -32,7 +35,7 @@ export default function Footer() {
             <a
               href={`mailto:${SITE_CONFIG.email}`}
               className="flex items-center justify-center w-10 h-10 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-              aria-label="Email"
+              aria-label={UI.contactEmail}
             >
               <svg
                 className="w-[18px] h-[18px]"

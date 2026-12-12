@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CONTACT_CONTENT, SITE_CONFIG } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import Icon from '@/app/components/ui/Icon';
 
@@ -26,7 +26,7 @@ function ContactCard({
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className="group relative flex items-center md:flex-col md:items-start gap-4 p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/10 text-left transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.07] hover:border-white/20 focus-visible:outline-white"
+      className="group relative flex items-center md:flex-col md:items-start gap-4 p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/10 text-start transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.07] hover:border-white/20 focus-visible:outline-white"
     >
       <span className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-white text-[var(--color-accent-primary)] shadow-[0_8px_24px_-8px_rgba(96,165,250,0.5)]">
         {icon}
@@ -38,13 +38,14 @@ function ContactCard({
       <Icon
         name="arrowUpRight"
         strokeWidth={2}
-        className="md:absolute md:top-6 md:right-6 w-4 h-4 text-slate-400 transition-[color,transform] duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        className="md:absolute md:top-6 md:end-6 w-4 h-4 rtl:-scale-x-100 text-slate-400 transition-[color,transform] duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
     </a>
   );
 }
 
 export default function ContactSection() {
+  const { CONTACT_CONTENT, SITE_CONFIG, UI } = useContent();
   return (
     <section
       id="contact"
@@ -72,7 +73,7 @@ export default function ContactSection() {
             <p className="text-base sm:text-lg md:text-xl leading-relaxed text-slate-300 max-w-2xl">
               {CONTACT_CONTENT.description}
             </p>
-            <ul aria-label="Good reasons to reach out" className="flex flex-wrap justify-center gap-2 pt-1">
+            <ul aria-label={UI.contactReasonsLabel} className="flex flex-wrap justify-center gap-2 pt-1">
               {CONTACT_CONTENT.reasons.map((reason) => (
                 <li
                   key={reason}
@@ -89,7 +90,7 @@ export default function ContactSection() {
             <ContactCard
               href={`mailto:${SITE_CONFIG.email}`}
               icon={<Icon name="mail" className="w-5 h-5" />}
-              label="Email"
+              label={UI.contactEmail}
               detail={SITE_CONFIG.email}
             />
             <ContactCard
@@ -100,15 +101,15 @@ export default function ContactSection() {
                   <path d={LINKEDIN_PATH} />
                 </svg>
               }
-              label="LinkedIn"
-              detail="Connect with me"
+              label={UI.contactLinkedIn}
+              detail={UI.connectWithMe}
             />
             <ContactCard
               href={SITE_CONFIG.calendar}
               external
               icon={<Icon name="video" className="w-5 h-5" />}
-              label="Let's meet"
-              detail="Book an intro call"
+              label={UI.letsMeet}
+              detail={UI.bookIntroCall}
             />
           </motion.div>
         </motion.div>

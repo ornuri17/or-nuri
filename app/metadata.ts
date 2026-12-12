@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { FAQ_CONTENT, JOB_TITLE, SITE_CONFIG } from './lib/constants';
+import { JOB_TITLE, SITE_CONFIG } from './lib/constants';
+import { CONTENT, LOCALE_PATH, type Locale } from './lib/content';
 import { faqPageSchema } from './lib/aeo';
 
 /**
@@ -184,7 +185,7 @@ export const websiteSchema = {
   name: SITE_CONFIG.name,
   alternateName: SITE_CONFIG.hebrewName,
   description: SITE_CONFIG.description,
-  inLanguage: 'en',
+  inLanguage: ['en', 'he'],
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
   about: { '@id': PERSON_ID },
@@ -196,22 +197,39 @@ export const jsonLd = {
   '@graph': [personSchema, adjustiSchema, websiteSchema],
 };
 
-/** Homepage-only graph: ProfilePage + FAQ, rendered in app/page.tsx. */
-export const homeJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfilePage',
-      '@id': `${SITE_CONFIG.url}/#profilepage`,
-      url: `${SITE_CONFIG.url}/`,
-      name: SITE_CONFIG.title,
-      isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
-      mainEntity: { '@id': PERSON_ID },
-    },
-    // Built from the FAQ that is visible on the page, so markup and content always match.
-    faqPageSchema(
-      `${SITE_CONFIG.url}/#faq`,
-      FAQ_CONTENT.items.map(({ question, answer }) => ({ q: question, a: answer })),
-    ),
-  ],
+/** hreflang links between the English and Hebrew homepages. */
+export const homeLanguageAlternates = {
+  en: `${SITE_CONFIG.url}${LOCALE_PATH.en}`,
+  he: `${SITE_CONFIG.url}${LOCALE_PATH.he}`,
+  'x-default': `${SITE_CONFIG.url}${LOCALE_PATH.en}`,
 };
+
+/** Homepage-only graph: ProfilePage + FAQ, in the page's language (app/page.tsx and app/he/page.tsx). */
+export function homeJsonLd(locale: Locale) {
+  const content = CONTENT[locale];
+  const pageUrl = `${SITE_CONFIG.url}${LOCALE_PATH[locale]}`;
+  const otherLocale: Locale = locale === 'en' ? 'he' : 'en';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${pageUrl}#profilepage`,
+        url: pageUrl,
+        name: content.SITE_CONFIG.title,
+        description: content.SITE_CONFIG.description,
+        inLanguage: locale,
+        isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
+        mainEntity: { '@id': PERSON_ID },
+        // The same profile in the other language.
+        relatedLink: `${SITE_CONFIG.url}${LOCALE_PATH[otherLocale]}`,
+      },
+      // Built from the FAQ that is visible on the page, so markup and content always match.
+      faqPageSchema(
+        `${pageUrl}#faq`,
+        content.FAQ_CONTENT.items.map(({ question, answer }) => ({ q: question, a: answer })),
+        locale,
+      ),
+    ],
+  };
+}

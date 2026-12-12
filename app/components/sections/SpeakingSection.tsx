@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { SPEAKING_CONTENT } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import Card from '@/app/components/ui/Card';
 import Button from '@/app/components/ui/Button';
@@ -15,6 +15,7 @@ const TOPIC_ICONS: Record<string, string> = {
 };
 
 export default function SpeakingSection() {
+  const { SPEAKING_CONTENT, UI } = useContent();
   return (
     <section
       id="speaking"
@@ -63,11 +64,11 @@ export default function SpeakingSection() {
           >
             <Button variant="primary" size="lg" href="#contact">
               {SPEAKING_CONTENT.cta}
-              <Icon name="arrowRight" strokeWidth={2} className="w-4 h-4" />
+              <Icon name="arrowRight" strokeWidth={2} className="w-4 h-4 rtl:-scale-x-100" />
             </Button>
             <Button variant="outline" size="lg" href={SPEAKING_CONTENT.featured.url}>
               <Icon name="video" className="w-4 h-4" />
-              Watch the episode
+              {UI.watchEpisode}
             </Button>
           </motion.div>
           <motion.p

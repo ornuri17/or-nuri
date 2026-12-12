@@ -17,15 +17,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // /he/ gets lang="he" dir="rtl" on <html> after the build (scripts/localize-html.mjs), hence suppressHydrationWarning.
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         {/* Preconnect to Google Fonts */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&family=Inter:opsz,wght@14..32,400..800&display=swap"
         />
 
         {/* Google Analytics */}

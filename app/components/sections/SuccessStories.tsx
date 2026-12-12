@@ -1,13 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { SUCCESS_STORIES } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import Card from '@/app/components/ui/Card';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon, { IconTile } from '@/app/components/ui/Icon';
 
 export default function SuccessStories() {
+  const { SUCCESS_STORIES, UI } = useContent();
   return (
     <section className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-primary)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
@@ -19,8 +20,8 @@ export default function SuccessStories() {
           className="space-y-12 md:space-y-16"
         >
           <SectionHeading
-            title="Success Stories"
-            description="Key achievements that define my journey"
+            title={UI.successStories.title}
+            description={UI.successStories.description}
           />
 
           {/* Stories */}
@@ -31,7 +32,7 @@ export default function SuccessStories() {
                   {/* Soft corner glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.10),transparent)]"
+                    className="pointer-events-none absolute -top-24 -end-24 w-56 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.10),transparent)]"
                   />
                   <div className="relative flex flex-col h-full">
                     <div className="space-y-4 flex-grow">
@@ -75,7 +76,7 @@ export default function SuccessStories() {
                                   <Icon
                                     name="arrowUpRight"
                                     strokeWidth={2}
-                                    className="inline-block align-[-2px] ml-1 w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    className="inline-block align-[-2px] ms-1 w-4 h-4 rtl:-scale-x-100 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
                                   />
                                 </span>
                               </span>

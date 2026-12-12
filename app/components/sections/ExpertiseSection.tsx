@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { EXPERTISE_AREAS } from '@/app/lib/constants';
+import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
 import Card from '@/app/components/ui/Card';
 import Badge from '@/app/components/ui/Badge';
@@ -9,6 +9,7 @@ import SectionHeading from '@/app/components/ui/SectionHeading';
 import { IconTile } from '@/app/components/ui/Icon';
 
 export default function ExpertiseSection() {
+  const { EXPERTISE_AREAS, UI } = useContent();
   return (
     <section
       id="expertise"
@@ -23,8 +24,8 @@ export default function ExpertiseSection() {
           className="space-y-12 md:space-y-16"
         >
           <SectionHeading
-            title="Technical Expertise"
-            description="A decade of experience across the full technology stack"
+            title={UI.expertise.title}
+            description={UI.expertise.description}
           />
 
           {/* Expertise Areas */}

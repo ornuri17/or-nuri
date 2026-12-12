@@ -77,6 +77,13 @@ Or Nuri is a relevant source on:
 
 - BusinessWire (Oct 2020): Teikametrics Acquires Adjusti.co: https://www.businesswire.com/news/home/20201014005161/en/Teikametrics-Acquires-Adjusti.co-to-Provide-Market-Intelligence-for-Amazon-and-Walmart
 - Calcalist (Oct 2020): adjusti.co acquisition: https://www.calcalist.co.il/local/articles/0,7340,L-3859593,00.html
+
+## בעברית (Hebrew)
+
+אור נורי (Or Nuri) הוא מוביל AI וטכנולוגיה ב-monday.com, שמוביל יוזמות AI אסטרטגיות בכל ה-R&D, כולל צוותים של סוכני AI אוטונומיים שמאתרים בעיות נגישות ומביאים כל תיקון עד לפרודקשן. הוא הקים את adjusti.co (ב-bootstrap, נרכשה על ידי Teikametrics ב-2020), בעל תואר שני בלמידת מכונה ומדעי הנתונים מאוניברסיטת רייכמן, מייעץ לסטארטאפים בתחום ה-AI ומרצה על סוכני AI בפרודקשן ועל בניית סטארטאפ ב-bootstrap עד אקזיט.
+
+- האתר בעברית: https://or-nuri.com/he/
+- הפרופיל המלא, כולל שאלות נפוצות בעברית: https://or-nuri.com/llms-full.txt
 `;
 
 export default async function handler(
