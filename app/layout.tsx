@@ -10,6 +10,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  themeColor: '#0b0b0c',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({
@@ -26,7 +28,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&family=Inter:opsz,wght@14..32,400..800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Heebo:wght@300..800&display=swap"
         />
 
         {/* Google Analytics */}
@@ -61,7 +63,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased">
+      <body className="antialiased grain">
         <WebMCPProvider />
         <MotionProvider>{children}</MotionProvider>
       </body>

@@ -19,9 +19,9 @@ export default function SpeakingSection() {
   return (
     <section
       id="speaking"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-secondary)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-secondary)]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -42,11 +42,11 @@ export default function SpeakingSection() {
                   <div className="space-y-4">
                     <span
                       aria-hidden="true"
-                      className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[var(--color-accent-soft)] text-[var(--color-accent-secondary)] ring-1 ring-inset ring-blue-100"
+                      className="flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--color-surface-raised)] text-[var(--color-accent)] ring-1 ring-inset ring-[var(--color-border)]"
                     >
                       <Icon name={TOPIC_ICONS[topic.id] ?? 'sparkles'} className="w-5 h-5" />
                     </span>
-                    <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
+                    <h3 className="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
                       {topic.title}
                     </h3>
                     <p className="text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
@@ -60,7 +60,7 @@ export default function SpeakingSection() {
 
           <motion.div
             variants={fadeInUp}
-            className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-3"
+            className="pt-8 flex flex-col sm:flex-row items-center sm:justify-start gap-3"
           >
             <Button variant="primary" size="lg" href="#contact">
               {SPEAKING_CONTENT.cta}
@@ -73,7 +73,7 @@ export default function SpeakingSection() {
           </motion.div>
           <motion.p
             variants={fadeInUp}
-            className="text-center text-sm text-[var(--color-text-secondary)]"
+            className="text-center sm:text-start text-sm text-[var(--color-text-muted)]"
           >
             {SPEAKING_CONTENT.featured.label}
           </motion.p>

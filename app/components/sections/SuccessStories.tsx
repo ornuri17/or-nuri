@@ -10,8 +10,8 @@ import Icon, { IconTile } from '@/app/components/ui/Icon';
 export default function SuccessStories() {
   const { SUCCESS_STORIES, UI } = useContent();
   return (
-    <section className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-primary)]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+    <section className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-primary)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -32,14 +32,14 @@ export default function SuccessStories() {
                   {/* Soft corner glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -end-24 w-56 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.10),transparent)]"
+                    className="pointer-events-none absolute -top-24 -end-24 w-56 h-56 rounded-full bg-[radial-gradient(closest-side,rgba(216,188,143,0.07),transparent)]"
                   />
                   <div className="relative flex flex-col h-full">
                     <div className="space-y-4 flex-grow">
                       {/* Metric & Icon */}
                       <div className="flex items-start justify-between gap-3">
                         <div
-                          className={`${story.metricClassName ?? 'text-3xl sm:text-4xl'} text-gradient font-bold tracking-[-0.035em] leading-[1.1] pb-1`}
+                          className={`${story.metricClassName ?? 'text-3xl sm:text-4xl'} text-[var(--color-accent)] font-medium tracking-[-0.04em] leading-[1.1] pb-1`}
                         >
                           {story.metric}
                         </div>
@@ -48,7 +48,7 @@ export default function SuccessStories() {
 
                       {/* Title */}
                       {/* Keep short joining words with the word after them, so a line never ends on "to" or "&" */}
-                      <h3 className="text-[19px] sm:text-xl font-semibold tracking-[-0.02em] leading-snug text-[var(--color-text-primary)]">
+                      <h3 className="text-[19px] sm:text-xl font-medium tracking-[-0.02em] leading-snug text-[var(--color-text-primary)]">
                         {story.title.replace(/(^|\s)(to|of|&)\s/g, '$1$2\u00a0')}
                       </h3>
 
@@ -62,14 +62,14 @@ export default function SuccessStories() {
                           href={story.link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group block text-sm font-semibold leading-relaxed text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
+                          className="group block text-sm font-medium leading-relaxed text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors"
                         >
                           {(() => {
                             // Keep the last two words and the arrow together so the arrow never wraps alone
                             const words = story.link.label.split(' ');
                             const last = words.splice(-2).join('\u00a0');
                             return (
-                              <span className="underline decoration-[var(--color-accent-secondary)]/30 underline-offset-4 group-hover:decoration-current transition-colors">
+                              <span className="underline decoration-[var(--color-accent)]/30 underline-offset-4 group-hover:decoration-current transition-colors">
                                 {words.join(' ')}{' '}
                                 <span className="whitespace-nowrap">
                                   {last}
@@ -88,10 +88,10 @@ export default function SuccessStories() {
 
                     {/* Impact - Always at bottom */}
                     <div className="mt-6 pt-5 border-t border-[var(--color-divider)] flex items-start gap-3">
-                      <span className="mt-[2px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent-primary)] text-white">
+                      <span className="mt-[2px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
                         <Icon name="check" strokeWidth={2.75} className="w-3 h-3" />
                       </span>
-                      <p className="text-sm font-semibold leading-relaxed text-balance text-[var(--color-text-primary)]">
+                      <p className="text-sm font-medium leading-relaxed text-balance text-[var(--color-text-primary)]">
                         {story.impact}
                       </p>
                     </div>

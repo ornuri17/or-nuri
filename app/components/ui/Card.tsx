@@ -10,8 +10,8 @@ interface CardProps {
 }
 
 /**
- * Surface used across sections: white, hairline border, soft shadow,
- * a gentle lift on hover (CSS only, so reduced motion turns it off).
+ * Surface used across sections: a dark panel with a hairline border and a
+ * faint top highlight; the border brightens on hover (CSS only).
  */
 export default function Card({
   children,
@@ -28,9 +28,9 @@ export default function Card({
   return (
     <div
       className={cn(
-        'relative bg-white rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-soft)] transition-[box-shadow,border-color,transform] duration-300 ease-out',
+        'relative bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[var(--shadow-soft)] transition-[box-shadow,border-color,background-color] duration-300 ease-out',
         paddingStyles[padding],
-        hover && 'hover:-translate-y-0.5 hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-lift)]',
+        hover && 'hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-raised)] hover:shadow-[var(--shadow-lift)]',
         className
       )}
     >

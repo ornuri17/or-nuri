@@ -13,7 +13,8 @@ interface ButtonProps {
 }
 
 /**
- * One button system: pill shape, three heights (36 / 44 / 48 px), soft depth.
+ * One button system: pill shape, three heights (36 / 44 / 48 px).
+ * Primary is the champagne accent; outline is a hairline on the dark ground.
  * Hover and press motion is CSS, so prefers-reduced-motion switches it off.
  */
 export default function Button({
@@ -26,15 +27,15 @@ export default function Button({
   disabled = false,
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out hover:-translate-y-px active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--color-accent-secondary)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0";
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--color-accent)] disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variantStyles = {
     primary:
-      "bg-[var(--color-accent-primary)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(15,23,42,0.2),0_8px_20px_-8px_rgba(15,26,51,0.45)] hover:bg-[var(--color-accent-primary-hover)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_2px_rgba(15,23,42,0.2),0_12px_28px_-10px_rgba(15,26,51,0.55)]",
+      "bg-[var(--color-accent)] text-[var(--color-accent-ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-[var(--color-accent-hover)]",
     secondary:
-      "bg-[var(--color-accent-secondary)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(37,99,235,0.55)] hover:bg-[var(--color-accent-secondary-hover)]",
+      "bg-[var(--color-text-primary)] text-[var(--color-bg-primary)] hover:bg-white",
     outline:
-      "bg-white/80 text-[var(--color-text-primary)] border border-[var(--color-border)] shadow-[var(--shadow-soft)] backdrop-blur hover:border-[var(--color-border-strong)] hover:bg-white hover:shadow-[var(--shadow-lift)]",
+      "bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04]",
   };
 
   const sizeStyles = {

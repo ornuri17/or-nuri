@@ -14,7 +14,7 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-secondary)] border-t border-[var(--color-divider)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-secondary)] border-t border-[var(--color-divider)]"
     >
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <motion.div
@@ -24,33 +24,33 @@ export default function FAQSection() {
           viewport={{ once: true, amount: 0.1 }}
           className="space-y-12 md:space-y-14"
         >
-          <SectionHeading title={FAQ_CONTENT.title} />
+          <SectionHeading title={FAQ_CONTENT.title} align="center" />
 
           <motion.div
             variants={fadeInUp}
-            className="rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-soft)] divide-y divide-[var(--color-divider)] overflow-hidden"
+            className="border-y border-[var(--color-border-strong)] divide-y divide-[var(--color-border)]"
           >
             {FAQ_CONTENT.items.map((item, index) => {
               const isOpen = openIndex === index;
               const answerId = `faq-answer-${index}`;
               return (
-                <div key={index} className={isOpen ? 'bg-[var(--color-bg-secondary)]/60' : undefined}>
+                <div key={index}>
                   <h3 className="[text-wrap:pretty]">
                     <button
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="group w-full flex items-start justify-between gap-5 px-5 sm:px-7 py-5 sm:py-6 text-start transition-colors hover:bg-[var(--color-bg-secondary)] focus-visible:outline-offset-[-3px]"
+                      className="group w-full flex items-start justify-between gap-5 px-1 sm:px-2 py-6 sm:py-7 text-start transition-colors focus-visible:outline-offset-[-3px]"
                       aria-expanded={isOpen}
                       aria-controls={answerId}
                     >
-                      <span className="text-[15px] sm:text-[17px] font-semibold tracking-[-0.01em] leading-snug text-[var(--color-text-primary)]">
+                      <span className="text-base sm:text-lg font-medium tracking-[-0.01em] leading-snug text-[var(--color-text-primary)] group-hover:text-white transition-colors">
                         {item.question}
                       </span>
                       <span
                         className={`mt-px flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full border transition-[transform,background-color,border-color,color] duration-300 ${
                           isOpen
-                            ? 'rotate-45 bg-[var(--color-accent-primary)] border-[var(--color-accent-primary)] text-white'
-                            : 'bg-white border-[var(--color-border)] text-[var(--color-text-secondary)] group-hover:border-[var(--color-border-strong)]'
+                            ? 'rotate-45 bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-accent-ink)]'
+                            : 'border-[var(--color-border-strong)] text-[var(--color-text-secondary)] group-hover:border-[var(--color-text-secondary)]'
                         }`}
                       >
                         <Icon name="plus" strokeWidth={2.25} className="w-3.5 h-3.5" />
@@ -67,7 +67,7 @@ export default function FAQSection() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-5 sm:px-7 pb-6 pe-14 sm:pe-16 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
+                      <p className="px-1 sm:px-2 pb-7 pe-12 sm:pe-16 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
                         {item.answer}
                       </p>
                     </div>

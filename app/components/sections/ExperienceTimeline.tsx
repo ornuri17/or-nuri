@@ -15,11 +15,11 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
   const listId = `achievements-${item.id}`;
 
   return (
-    <div className="bg-white rounded-2xl p-5 sm:p-7 border border-[var(--color-border)] shadow-[var(--shadow-soft)] transition-[box-shadow,border-color] duration-300 hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-lift)]">
+    <div className="bg-[var(--color-surface)] rounded-2xl p-5 sm:p-7 border border-[var(--color-border)] shadow-[var(--shadow-soft)] transition-[box-shadow,border-color,background-color] duration-300 hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-raised)] hover:shadow-[var(--shadow-lift)]">
       {/* Header with Logo */}
       <div className="flex items-start gap-4">
         {'logo' in item && item.logo && (
-          <div className="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-white ring-1 ring-[var(--color-border)] flex items-center justify-center">
+          <div className="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-white ring-1 ring-white/10 flex items-center justify-center">
             <img
               src={item.logo}
               alt={UI.logoAlt(item.company)}
@@ -31,10 +31,10 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <div className="md:hidden text-[13px] font-medium text-[var(--color-accent-secondary)] tabular-nums mb-1">
+          <div className="md:hidden text-[13px] font-medium text-[var(--color-accent)] tabular-nums mb-1">
             {item.year}
           </div>
-          <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.015em] leading-snug text-[var(--color-text-primary)]">
+          <h3 className="text-lg sm:text-xl font-medium tracking-[-0.015em] leading-snug text-[var(--color-text-primary)]">
             {item.title}
           </h3>
           <div className="mt-0.5 text-[15px] font-medium text-[var(--color-text-secondary)]">
@@ -68,7 +68,7 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
                       key={achIndex}
                       className="flex items-start gap-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]"
                     >
-                      <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-secondary)]">
+                      <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
                         <Icon name="check" strokeWidth={2.5} className="w-3 h-3" />
                       </span>
                       <span>{achievement}</span>
@@ -83,7 +83,7 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
             aria-controls={listId}
-            className="group mt-5 inline-flex items-center gap-1.5 h-9 -ms-1 px-1 rounded-lg text-sm font-semibold text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
+            className="group mt-5 inline-flex items-center gap-1.5 h-9 -ms-1 px-1 rounded-lg text-sm font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors"
           >
             {expanded ? UI.showLess : UI.showMore}
             <Icon
@@ -103,20 +103,20 @@ export default function ExperienceTimeline() {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-secondary)] border-y border-[var(--color-divider)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-secondary)] border-y border-[var(--color-divider)]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
         >
-          <SectionHeading title={UI.experienceTitle} className="mb-12 md:mb-16" />
+          <SectionHeading title={UI.experienceTitle} align="start" className="mb-14 md:mb-20" />
 
           {/* Timeline */}
           {/* The vertical line is the list's ::before */}
-          <ol className="relative space-y-6 md:space-y-8 before:content-[''] before:absolute before:start-[7px] md:before:start-[167.5px] before:top-8 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-[var(--color-accent-secondary)]/50 before:via-[var(--color-border-strong)] before:to-transparent">
+          <ol className="relative space-y-6 md:space-y-8 before:content-[''] before:absolute before:start-[7px] md:before:start-[167.5px] before:top-8 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-[var(--color-accent)]/60 before:via-[var(--color-border-strong)] before:to-transparent">
               {EXPERIENCE_TIMELINE.map((item, index) => (
                 <motion.li
                   key={item.id}
@@ -134,8 +134,8 @@ export default function ExperienceTimeline() {
                       aria-hidden="true"
                       className={`relative z-10 block w-[15px] h-[15px] rounded-full border-[3px] border-[var(--color-bg-secondary)] ${
                         index === 0
-                          ? 'bg-[var(--color-accent-secondary)] shadow-[0_0_0_4px_rgba(37,99,235,0.15)]'
-                          : 'bg-[var(--color-border-strong)]'
+                          ? 'bg-[var(--color-accent)] shadow-[0_0_0_4px_rgba(216,188,143,0.15)]'
+                          : 'bg-[#3a3a3e]'
                       }`}
                     />
                   </div>

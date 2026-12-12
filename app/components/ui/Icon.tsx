@@ -161,7 +161,7 @@ export function IconTile({ id, fallback, className = '' }: { id: string; fallbac
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-b from-[var(--color-accent-soft)] to-white text-[var(--color-accent-secondary)] ring-1 ring-inset ring-blue-100 shadow-[0_1px_2px_rgba(37,99,235,0.08)] flex-shrink-0 ${className}`}
+      className={`flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--color-surface-raised)] text-[var(--color-accent)] ring-1 ring-inset ring-[var(--color-border)] flex-shrink-0 ${className}`}
     >
       {name ? <Icon name={name} className="w-5 h-5" /> : <span className="text-xl">{fallback}</span>}
     </div>

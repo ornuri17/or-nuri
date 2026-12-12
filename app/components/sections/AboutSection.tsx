@@ -24,9 +24,9 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-primary)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-primary)]"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -34,15 +34,15 @@ export default function AboutSection() {
           viewport={{ once: true, amount: 0.1 }}
           className="space-y-12 md:space-y-16"
         >
-          <SectionHeading title={ABOUT_CONTENT.title} />
+          <SectionHeading title={ABOUT_CONTENT.title} align="start" />
 
           {/* Paragraphs: left-aligned in a comfortable reading measure */}
-          <motion.div variants={fadeInUp} className="max-w-2xl mx-auto">
+          <motion.div variants={fadeInUp} className="max-w-3xl md:ms-[8%]">
             {/* Both versions are always in the HTML so crawlers and answer engines
                 read the full story; the button only switches which one is shown. */}
             <p
               hidden={expanded}
-              className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)]"
+              className="text-xl sm:text-2xl md:text-[1.75rem] leading-[1.55] tracking-[-0.015em] text-[var(--color-text-primary)]/90"
             >
               {ABOUT_CONTENT.summary}
             </p>
@@ -57,7 +57,7 @@ export default function AboutSection() {
                 {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
                   <p
                     key={index}
-                    className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)]"
+                    className="text-[17px] sm:text-lg md:text-xl leading-[1.75] md:leading-[1.7] text-[var(--color-text-secondary)] first:text-xl first:sm:text-2xl first:md:text-[1.75rem] first:leading-[1.55] first:text-[var(--color-text-primary)]/90"
                   >
                     {paragraph}
                   </p>
@@ -70,10 +70,10 @@ export default function AboutSection() {
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
               aria-controls="about-full"
-              className="group mt-6 inline-flex items-center gap-2 h-10 ps-4 pe-3 rounded-full border border-[var(--color-border)] bg-white text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] hover:border-[var(--color-border-strong)] transition-colors"
+              className="group mt-8 inline-flex items-center gap-2 h-10 ps-4 pe-3 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04] transition-colors"
             >
               {expanded ? UI.summarize : UI.elaborate}
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent-secondary)] transition-colors">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/[0.06] text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)] transition-colors">
                 <Icon
                   name="chevronDown"
                   strokeWidth={2.25}
@@ -83,8 +83,8 @@ export default function AboutSection() {
             </button>
 
             {/* Education (Zell moved here from the experience timeline) */}
-            <div className="mt-10">
-              <h3 className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.14em]">
+            <div className="mt-14 pt-10 border-t border-[var(--color-border)]">
+              <h3 className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-[0.18em]">
                 {UI.education}
               </h3>
               <ul className="mt-4 space-y-2">
@@ -93,11 +93,11 @@ export default function AboutSection() {
                     key={item.id}
                     className="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]"
                   >
-                    <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-secondary)] ring-1 ring-inset ring-blue-100">
+                    <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] ring-1 ring-inset ring-[var(--color-accent-line)]">
                       <Icon name="check" strokeWidth={2.5} className="w-3 h-3" />
                     </span>
                     <span>
-                      <span className="font-semibold text-[var(--color-text-primary)]">{item.title}</span>
+                      <span className="font-medium text-[var(--color-text-primary)]">{item.title}</span>
                       {' · '}
                       {item.institution}
                     </span>
@@ -111,7 +111,7 @@ export default function AboutSection() {
           <motion.div variants={fadeInUp} className="pt-4">
             <div className="flex items-center gap-4 mb-8">
               <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r rtl:bg-gradient-to-l rtl:bg-gradient-to-r from-transparent to-[var(--color-border)]" />
-              <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.14em] text-center">
+              <p className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-[0.18em] text-center">
                 {UI.organizations}
               </p>
               <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l rtl:bg-gradient-to-r from-transparent to-[var(--color-border)]" />
@@ -119,7 +119,7 @@ export default function AboutSection() {
             <ul className="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-7 sm:gap-6 max-w-3xl mx-auto">
               {ORGANIZATIONS.map((logo) => (
                 <li key={logo.alt} className="group flex flex-col items-center gap-3 text-center">
-                  <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-2xl overflow-hidden bg-white ring-1 ring-[var(--color-border)] shadow-[0_1px_2px_rgba(15,23,42,0.05),0_6px_16px_-8px_rgba(15,26,51,0.18)] transition-[transform,box-shadow] duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[var(--shadow-lift)]">
+                  <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-2xl overflow-hidden bg-white ring-1 ring-white/10 grayscale opacity-70 transition-[filter,opacity] duration-500 group-hover:grayscale-0 group-hover:opacity-100">
                     <Image
                       src={logo.src}
                       alt=""

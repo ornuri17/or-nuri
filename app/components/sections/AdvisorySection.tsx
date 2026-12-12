@@ -15,9 +15,9 @@ export default function AdvisorySection() {
   return (
     <section
       id="advisory"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-primary)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-primary)]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -39,7 +39,7 @@ export default function AdvisorySection() {
                   {/* Company Name & Logo */}
                   <div className="flex items-center gap-4">
                     {role.logo && (
-                      <div className="relative w-14 h-14 flex-shrink-0 rounded-2xl overflow-hidden bg-white ring-1 ring-[var(--color-border)] shadow-[var(--shadow-soft)]">
+                      <div className="relative w-14 h-14 flex-shrink-0 rounded-2xl overflow-hidden bg-white ring-1 ring-white/10">
                         <Image
                           src={role.logo}
                           alt={UI.logoAlt(role.company)}
@@ -49,7 +49,7 @@ export default function AdvisorySection() {
                         />
                       </div>
                     )}
-                    <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
                       {role.company}
                     </h3>
                   </div>
@@ -70,9 +70,9 @@ export default function AdvisorySection() {
 
           {/* Focus Areas */}
           <motion.div variants={fadeInUp}>
-            <Card hover={false} className="bg-gradient-to-b from-white to-[var(--color-bg-secondary)]">
+            <Card hover={false} className="bg-gradient-to-b from-[var(--color-surface-raised)] to-[var(--color-surface)]">
               <div className="space-y-6">
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]">
+                <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
                   {UI.howICanHelp}
                 </h3>
                 <ul className="grid md:grid-cols-2 gap-x-8 gap-y-4">
@@ -81,7 +81,7 @@ export default function AdvisorySection() {
                       key={area}
                       className="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]"
                     >
-                      <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-secondary)] ring-1 ring-inset ring-blue-100">
+                      <span className="mt-[3px] flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] ring-1 ring-inset ring-[var(--color-accent-line)]">
                         <Icon name="check" strokeWidth={2.5} className="w-3 h-3" />
                       </span>
                       <span>{area}</span>
@@ -93,7 +93,7 @@ export default function AdvisorySection() {
           </motion.div>
 
           {/* CTA */}
-          <motion.div variants={fadeInUp} className="pt-6 text-center">
+          <motion.div variants={fadeInUp} className="pt-8 text-center sm:text-start">
             <Button variant="primary" size="lg" href="#contact">
               {UI.advisoryCta}
               <Icon name="arrowRight" strokeWidth={2} className="w-4 h-4 rtl:-scale-x-100" />

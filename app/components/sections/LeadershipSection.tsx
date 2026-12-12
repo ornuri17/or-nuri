@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import { useContent } from '@/app/lib/i18n';
 import { fadeInUp, staggerContainer } from '@/app/lib/animations';
-import Card from '@/app/components/ui/Card';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import { IconTile } from '@/app/components/ui/Icon';
 
@@ -12,9 +11,9 @@ export default function LeadershipSection() {
   return (
     <section
       id="leadership"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-primary)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-primary)]"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -27,21 +26,21 @@ export default function LeadershipSection() {
             description={UI.leadership.description}
           />
 
-          {/* Pillars */}
-          <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
+          {/* Pillars: open columns under a hairline, no boxes */}
+          <div className="grid md:grid-cols-3 gap-x-10 lg:gap-x-14 gap-y-12">
             {LEADERSHIP_PILLARS.map((pillar) => (
-              <motion.div key={pillar.id} variants={fadeInUp}>
-                <Card className="h-full">
-                  <div className="space-y-4">
-                    <IconTile id={pillar.id} fallback={pillar.icon} />
-                    <h3 className="pt-1 text-xl font-semibold tracking-[-0.015em] text-[var(--color-text-primary)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </Card>
+              <motion.div
+                key={pillar.id}
+                variants={fadeInUp}
+                className="border-t border-[var(--color-border-strong)] pt-8"
+              >
+                <IconTile id={pillar.id} fallback={pillar.icon} />
+                <h3 className="mt-6 text-2xl font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
+                  {pillar.description}
+                </p>
               </motion.div>
             ))}
           </div>

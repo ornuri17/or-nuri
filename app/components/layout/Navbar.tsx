@@ -18,7 +18,7 @@ function LanguageSwitch() {
       lang={lang}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="inline-flex items-center justify-center h-9 min-w-11 px-3 rounded-full border border-[var(--color-border)] bg-white/70 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)] hover:bg-white transition-colors"
+      className="inline-flex items-center justify-center h-9 min-w-11 px-3 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-primary)] hover:border-[var(--color-text-secondary)] hover:bg-white/[0.04] transition-colors"
     >
       {label}
     </a>
@@ -63,14 +63,14 @@ export default function Navbar() {
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 border-b",
           solid
-            ? "bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-[var(--color-border)]/80 shadow-[0_1px_0_rgba(15,23,42,0.02),0_8px_24px_-16px_rgba(15,23,42,0.18)]"
+            ? "bg-[#0b0b0c]/75 backdrop-blur-xl backdrop-saturate-150 border-[var(--color-border)]"
             : "bg-transparent border-transparent",
         )}
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="max-w-6xl mx-auto w-full px-6 sm:px-8">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-10">
           {/* Desktop: 3-column grid layout */}
           <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center h-16 w-full">
             {/* Left: Logo */}
@@ -78,7 +78,7 @@ export default function Navbar() {
               <a
                 href="#hero"
                 onClick={(event) => handleNavClick(event, "#hero")}
-                className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] hover:text-[var(--color-accent-secondary)] transition-colors whitespace-nowrap"
+                className="text-[17px] font-medium tracking-[-0.02em] text-[var(--color-text-primary)] hover:text-[var(--color-accent)] transition-colors whitespace-nowrap"
               >
                 {SITE_CONFIG.name}
               </a>
@@ -91,7 +91,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={(event) => handleNavClick(event, item.href)}
-                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-[var(--color-bg-tertiary)]/70 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-white/[0.05] transition-colors whitespace-nowrap"
                 >
                   {item.label}
                 </a>
@@ -115,7 +115,7 @@ export default function Navbar() {
             <a
               href="#hero"
               onClick={(event) => handleNavClick(event, "#hero")}
-              className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--color-text-primary)]"
+              className="text-[17px] font-medium tracking-[-0.02em] text-[var(--color-text-primary)]"
             >
               {SITE_CONFIG.name}
             </a>
@@ -125,7 +125,7 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <button
               type="button"
-              className="-me-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-[var(--color-bg-tertiary)] transition-colors"
+              className="-me-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-white/[0.06] transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={UI.toggleMenu}
               aria-expanded={isMobileMenuOpen}
@@ -155,7 +155,7 @@ export default function Navbar() {
         <AnimatePresence>
           {isMobileMenuOpen && isMobile && (
             <motion.div
-              className="md:hidden overflow-hidden border-t border-[var(--color-border)]/80"
+              className="md:hidden overflow-hidden border-t border-[var(--color-border)]"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -167,7 +167,7 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={(event) => handleNavClick(event, item.href)}
-                    className="flex items-center w-full h-12 px-4 text-start text-base font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)] rounded-xl transition-colors"
+                    className="flex items-center w-full h-12 px-4 text-start text-base font-medium text-[var(--color-text-primary)] hover:bg-white/[0.05] rounded-xl transition-colors"
                   >
                     {item.label}
                   </a>

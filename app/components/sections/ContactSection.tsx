@@ -26,19 +26,19 @@ function ContactCard({
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className="group relative flex items-center md:flex-col md:items-start gap-4 p-5 md:p-6 rounded-2xl bg-white/[0.04] border border-white/10 text-start transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.07] hover:border-white/20 focus-visible:outline-white"
+      className="group relative flex items-center md:flex-col md:items-start gap-4 md:gap-10 p-5 md:p-7 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-[var(--shadow-soft)] text-start transition-[background-color,border-color] duration-300 hover:bg-[var(--color-surface-raised)] hover:border-[var(--color-accent-line)]"
     >
-      <span className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-white text-[var(--color-accent-primary)] shadow-[0_8px_24px_-8px_rgba(96,165,250,0.5)]">
+      <span className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--color-accent)] text-[var(--color-accent-ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
         {icon}
       </span>
       <span className="flex-1 min-w-0">
-        <span className="block font-semibold text-white">{label}</span>
-        <span className="block mt-0.5 text-sm text-slate-300 truncate">{detail}</span>
+        <span className="block text-lg font-medium tracking-[-0.01em] text-[var(--color-text-primary)]">{label}</span>
+        <span className="block mt-0.5 text-sm text-[var(--color-text-secondary)] truncate">{detail}</span>
       </span>
       <Icon
         name="arrowUpRight"
         strokeWidth={2}
-        className="md:absolute md:top-6 md:end-6 w-4 h-4 rtl:-scale-x-100 text-slate-400 transition-[color,transform] duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        className="md:absolute md:top-7 md:end-7 w-4 h-4 rtl:-scale-x-100 text-[var(--color-text-muted)] transition-[color,transform] duration-200 group-hover:text-[var(--color-accent)] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
       />
     </a>
   );
@@ -49,35 +49,35 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden py-20 sm:py-24 md:py-32 bg-[var(--color-accent-primary)] text-white"
+      className="relative isolate overflow-hidden py-28 sm:py-32 md:py-48 bg-[var(--color-bg-primary)] border-t border-[var(--color-divider)]"
     >
       {/* Glow */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(48rem_24rem_at_50%_0%,rgba(59,130,246,0.35),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(52rem_30rem_at_50%_0%,rgba(216,188,143,0.12),transparent_70%)]"
       />
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="space-y-12 md:space-y-14"
+          className="space-y-14 md:space-y-20"
         >
           {/* Title & Description */}
           <motion.div variants={fadeInUp} className="flex flex-col items-center text-center gap-4 sm:gap-5">
             <span aria-hidden="true" className="section-kicker" />
-            <h2 className="text-[2rem] leading-[1.15] sm:text-4xl md:text-5xl md:leading-[1.08] font-semibold tracking-[-0.03em] text-white max-w-3xl">
+            <h2 className="text-[2.5rem] leading-[1.05] sm:text-6xl md:text-7xl md:leading-[1] font-medium tracking-[-0.045em] text-[var(--color-text-primary)] max-w-4xl">
               {CONTACT_CONTENT.title}
             </h2>
-            <p className="text-base sm:text-lg md:text-xl leading-relaxed text-slate-300 max-w-2xl">
+            <p className="text-base sm:text-lg md:text-xl leading-relaxed text-[var(--color-text-secondary)] max-w-2xl">
               {CONTACT_CONTENT.description}
             </p>
             <ul aria-label={UI.contactReasonsLabel} className="flex flex-wrap justify-center gap-2 pt-1">
               {CONTACT_CONTENT.reasons.map((reason) => (
                 <li
                   key={reason}
-                  className="px-3 py-1 rounded-full border border-white/15 bg-white/[0.06] text-sm font-medium text-slate-200"
+                  className="px-3 py-1 rounded-full border border-[var(--color-border-strong)] text-sm font-medium text-[var(--color-text-secondary)]"
                 >
                   {reason}
                 </li>

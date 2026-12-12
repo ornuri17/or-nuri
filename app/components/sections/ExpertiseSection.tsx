@@ -13,9 +13,9 @@ export default function ExpertiseSection() {
   return (
     <section
       id="expertise"
-      className="py-20 sm:py-24 md:py-32 bg-[var(--color-bg-secondary)] border-y border-[var(--color-divider)]"
+      className="py-24 sm:py-28 md:py-40 bg-[var(--color-bg-secondary)] border-y border-[var(--color-divider)]"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -36,7 +36,7 @@ export default function ExpertiseSection() {
                   <div className="flex flex-col h-full gap-4">
                     <div className="flex items-center gap-4">
                       <IconTile id={area.id} fallback={area.icon} />
-                      <h3 className="text-xl font-semibold tracking-[-0.015em] text-[var(--color-text-primary)]">
+                      <h3 className="text-xl font-medium tracking-[-0.015em] text-[var(--color-text-primary)]">
                         {area.title}
                       </h3>
                     </div>

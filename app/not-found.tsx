@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="min-h-screen w-full flex flex-col">
-      <header className="border-b border-[var(--color-border)]/80 bg-white/75 backdrop-blur-xl">
+      <header className="border-b border-[var(--color-border)] bg-[#0b0b0c]/75 backdrop-blur-xl">
         <nav aria-label="Main" className="max-w-6xl mx-auto w-full px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] hover:text-[var(--color-accent-secondary)] transition-colors whitespace-nowrap"
+            className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--color-text-primary)] hover:text-[var(--color-accent)] transition-colors whitespace-nowrap"
           >
             {SITE_CONFIG.name}
           </Link>
@@ -30,7 +30,7 @@ export default function NotFound() {
               <li key={item.href}>
                 <a
                   href={`/${item.href}`}
-                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-[var(--color-bg-tertiary)]/70 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center h-9 px-2.5 lg:px-3.5 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-white/[0.05] transition-colors whitespace-nowrap"
                 >
                   {item.label}
                 </a>
@@ -44,12 +44,11 @@ export default function NotFound() {
         id="main"
         className="hero-backdrop relative isolate overflow-hidden flex-1 flex items-center"
       >
-        <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
         <div className="max-w-6xl mx-auto w-full px-6 sm:px-8 py-24 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-secondary)]">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">
             404
           </p>
-          <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.045em] leading-[1.05] text-[var(--color-text-primary)]">
+          <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.045em] leading-[1.05] text-[var(--color-text-primary)]">
             This page doesn&apos;t exist
           </h1>
           <p className="mt-5 text-lg sm:text-xl leading-relaxed text-[var(--color-text-secondary)] max-w-xl mx-auto">
