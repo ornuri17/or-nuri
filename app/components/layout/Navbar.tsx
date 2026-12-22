@@ -18,7 +18,7 @@ function LanguageSwitch() {
       lang={lang}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="inline-flex items-center justify-center h-9 min-w-11 px-3 rounded-full border border-[var(--color-border)] bg-white/70 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)] hover:bg-white transition-colors"
+      className="inline-flex items-center justify-center h-11 min-w-11 px-3 rounded-full border border-[var(--color-border)] bg-white/70 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)] hover:bg-white transition-colors"
     >
       {label}
     </a>
@@ -26,7 +26,7 @@ function LanguageSwitch() {
 }
 
 export default function Navbar() {
-  const { NAV_ITEMS, SITE_CONFIG, HERO_CONTENT, UI } = useContent();
+  const { NAV_ITEMS, SITE_CONFIG, UI } = useContent();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -102,8 +102,8 @@ export default function Navbar() {
             <div className="flex items-center justify-end gap-2">
               <LanguageSwitch />
               <span className="hidden lg:inline-flex">
-                <Button variant="primary" size="sm" href="#contact">
-                  {HERO_CONTENT.cta.primary}
+                <Button variant="primary" size="md" href="#contact">
+                  {UI.headerCta}
                 </Button>
               </span>
             </div>

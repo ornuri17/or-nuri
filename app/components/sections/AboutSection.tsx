@@ -70,7 +70,7 @@ export default function AboutSection() {
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
               aria-controls="about-full"
-              className="group mt-6 inline-flex items-center gap-2 h-10 ps-4 pe-3 rounded-full border border-[var(--color-border)] bg-white text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] hover:border-[var(--color-border-strong)] transition-colors"
+              className="group mt-6 inline-flex items-center gap-2 min-h-11 ps-4 pe-3 rounded-full border border-[var(--color-border)] bg-white text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-soft)] hover:border-[var(--color-border-strong)] transition-colors"
             >
               {expanded ? UI.summarize : UI.elaborate}
               <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent-secondary)] transition-colors">

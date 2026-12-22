@@ -11,8 +11,11 @@ import Icon from '@/app/components/ui/Icon';
 function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][number] }) {
   const { UI } = useContent();
   const [expanded, setExpanded] = useState(false);
-  const hasAchievements = item.achievements && item.achievements.length > 0;
+  const achievements = item.achievements ?? [];
+  const hasAchievements = achievements.length > 0;
   const listId = `achievements-${item.id}`;
+  // "iCast Audio Books (Acquired by Storytel)" reads badly in a button label.
+  const shortCompany = item.company.split(' (')[0];
 
   return (
     <div className="bg-white rounded-2xl p-5 sm:p-7 border border-[var(--color-border)] shadow-[var(--shadow-soft)] transition-[box-shadow,border-color] duration-300 hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-lift)]">
@@ -43,6 +46,32 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
         </div>
       </div>
 
+      {/* Roles inside this company, always visible: the progression reads without opening anything */}
+      {item.progression && (
+        <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] font-medium">
+          {item.progression.map((step, stepIndex) => (
+            <li key={step} className="flex items-center gap-2">
+              {stepIndex > 0 && (
+                <Icon
+                  name="arrowRight"
+                  strokeWidth={2}
+                  className="w-3 h-3 rtl:-scale-x-100 text-[var(--color-text-muted)]"
+                />
+              )}
+              <span
+                className={
+                  stepIndex === item.progression!.length - 1
+                    ? 'px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-secondary)]'
+                    : 'px-2 py-0.5 rounded-full bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]'
+                }
+              >
+                {step}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+
       {/* Description */}
       <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[var(--color-text-secondary)]">
         {item.description}
@@ -63,7 +92,7 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
                 className="overflow-hidden"
               >
                 <ul className="mt-5 pt-5 border-t border-[var(--color-divider)] space-y-3">
-                  {item.achievements.map((achievement, achIndex) => (
+                  {achievements.map((achievement, achIndex) => (
                     <li
                       key={achIndex}
                       className="flex items-start gap-3 text-[15px] leading-relaxed text-[var(--color-text-secondary)]"
@@ -83,9 +112,9 @@ function ExperienceCard({ item }: { item: SiteContent['EXPERIENCE_TIMELINE'][num
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
             aria-controls={listId}
-            className="group mt-5 inline-flex items-center gap-1.5 h-9 -ms-1 px-1 rounded-lg text-sm font-semibold text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
+            className="group mt-5 inline-flex items-center gap-1.5 min-h-11 -ms-1 px-1 rounded-lg text-sm font-semibold text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
           >
-            {expanded ? UI.showLess : UI.showMore}
+            {expanded ? UI.hideRoleDetails(shortCompany) : UI.showRoleDetails(shortCompany)}
             <Icon
               name="chevronDown"
               strokeWidth={2.25}

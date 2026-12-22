@@ -47,9 +47,8 @@ export default function SuccessStories() {
                       </div>
 
                       {/* Title */}
-                      {/* Keep short joining words with the word after them, so a line never ends on "to" or "&" */}
                       <h3 className="text-[19px] sm:text-xl font-semibold tracking-[-0.02em] leading-snug text-[var(--color-text-primary)]">
-                        {story.title.replace(/(^|\s)(to|of|&)\s/g, '$1$2\u00a0')}
+                        {story.title}
                       </h3>
 
                       {/* Description */}
@@ -65,9 +64,11 @@ export default function SuccessStories() {
                           className="group block text-sm font-semibold leading-relaxed text-[var(--color-accent-secondary)] hover:text-[var(--color-accent-secondary-hover)] transition-colors"
                         >
                           {(() => {
-                            // Keep the last two words and the arrow together so the arrow never wraps alone
+                            // Keep the last two words and the arrow together so the arrow never wraps alone.
+                            // A normal space inside a nowrap span: the text stays searchable and readable
+                            // by screen readers, which a non-breaking space does not.
                             const words = story.link.label.split(' ');
-                            const last = words.splice(-2).join('\u00a0');
+                            const last = words.splice(-2).join(' ');
                             return (
                               <span className="underline decoration-[var(--color-accent-secondary)]/30 underline-offset-4 group-hover:decoration-current transition-colors">
                                 {words.join(' ')}{' '}

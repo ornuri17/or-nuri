@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useContent } from "@/app/lib/i18n";
-import { fadeInUp } from "@/app/lib/animations";
 import Button from "@/app/components/ui/Button";
 import Icon from "@/app/components/ui/Icon";
+import ProofStrip from "./ProofStrip";
 
 export default function HeroSection() {
   const { HERO_CONTENT, UI } = useContent();
@@ -19,16 +19,13 @@ export default function HeroSection() {
       {/* Faint grid, fading out from the center */}
       <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
 
+      {/* The headline, the photo and the CTAs are plain markup: no entrance animation,
+          so nothing is hidden at first paint and the LCP element renders immediately. */}
       <div className="flex-1 flex items-center max-w-6xl mx-auto px-6 sm:px-8 py-[clamp(1rem,3svh,2.5rem)] sm:py-16 w-full">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-[clamp(1.5rem,4.5svh,3rem)] sm:gap-10 lg:gap-16 items-center w-full">
           {/* Left side - Content */}
           <div className="text-center lg:text-start">
-            <motion.div
-              variants={fadeInUp}
-              initial="hidden"
-              animate="visible"
-              className="space-y-5 sm:space-y-6"
-            >
+            <div className="space-y-5 sm:space-y-6">
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.045em] leading-[1.02] text-[var(--color-text-primary)]">
                 {HERO_CONTENT.headline}
               </h1>
@@ -45,33 +42,21 @@ export default function HeroSection() {
                   </span>
                 ))}
               </p>
-            </motion.div>
+            </div>
 
-            {/* CTAs */}
-            <motion.div
-              variants={fadeInUp}
-              initial="hidden"
-              animate="visible"
-              transition={{ delay: 0.15 }}
-              className="mt-[clamp(1.5rem,4svh,2.5rem)] sm:mt-10 grid grid-cols-2 sm:flex gap-3 justify-center lg:justify-start"
-            >
-              <Button variant="primary" size="lg" href="#contact">
+            {/* CTAs: the primary one books a call, the secondary one shows the experience */}
+            <div className="mt-[clamp(1.5rem,4svh,2.5rem)] sm:mt-10 grid grid-cols-2 sm:flex gap-3 justify-center lg:justify-start">
+              <Button variant="primary" size="lg" href={HERO_CONTENT.cta.primaryHref}>
                 {HERO_CONTENT.cta.primary}
               </Button>
-              <Button variant="outline" size="lg" href="#experience">
+              <Button variant="outline" size="lg" href={HERO_CONTENT.cta.secondaryHref}>
                 {HERO_CONTENT.cta.secondary}
               </Button>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right side - Portrait */}
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.1 }}
-            className="relative order-first lg:order-last"
-          >
+          <div className="relative order-first lg:order-last">
             <div className="relative mx-auto w-[clamp(10rem,calc(45svh-9rem),15rem)] sm:w-60 lg:w-full lg:max-w-[22rem]">
               {/* Soft glow behind the portrait */}
               <div
@@ -91,13 +76,16 @@ export default function HeroSection() {
                 <div aria-hidden="true" className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/20" />
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* Scroll cue, anchored to the bottom of the screen. Hidden on very short viewports */}
+      {/* Proof: the organizations and the three headline numbers, inside the first screen */}
+      <ProofStrip />
+
+      {/* Scroll cue, anchored to the bottom of the screen. Hidden on phones, where the hero is tight */}
       <motion.div
-        className="scroll-indicator flex justify-center pb-[clamp(0.5rem,2svh,1.75rem)] sm:pb-6 md:pb-8"
+        className="scroll-indicator hidden sm:flex justify-center pb-[clamp(0.5rem,2svh,1.75rem)] sm:pb-6 md:pb-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.6 }}

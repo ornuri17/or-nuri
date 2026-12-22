@@ -24,9 +24,28 @@ export const HERO_CONTENT = {
   tagline: 'I build autonomous AI agents that collaborate - and ship real work to production.',
   subheadline: `${JOB_TITLE} | Founder | Startup Advisor | Speaker`,
   cta: {
-    primary: "Let's Connect",
+    primary: 'Book an intro call',
+    primaryHref: SITE_CONFIG.calendar,
     secondary: 'View Experience',
+    secondaryHref: '#experience',
   },
+};
+
+/**
+ * Credibility strip at the bottom of the hero: the organizations I worked with
+ * and the three headline numbers. Sits inside the first screen, so the proof
+ * needs no scrolling.
+ */
+export const PROOF_STRIP = {
+  logosLabel: 'Organizations I worked with',
+  statsLabel: 'Track record in numbers',
+  logos: [
+    { name: 'monday.com', src: '/logos/monday.jpeg' },
+    { name: 'Teikametrics', src: '/logos/teikametrics.jpeg' },
+    { name: 'adjusti.co', src: '/logos/adjusti.jpeg' },
+    { name: 'Reichman University', src: '/logos/reichman.jpeg' },
+  ],
+  stats: ['10M+ daily requests', '2,000+ brands', '99.9% availability'],
 };
 
 export const ABOUT_CONTENT = {
@@ -66,13 +85,30 @@ export const EDUCATION = [
   },
 ];
 
-export const EXPERIENCE_TIMELINE = [
+export interface ExperienceItem {
+  id: string;
+  year: string;
+  title: string;
+  company: string;
+  logo: string;
+  description: string;
+  achievements?: string[];
+  /** Roles held at this company, in order, always visible (no "show more"). */
+  progression?: string[];
+}
+
+export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   {
     id: 'monday',
     year: '2021 - Present',
     title: JOB_TITLE,
     company: 'monday.com',
     logo: '/logos/monday.jpeg',
+    progression: [
+      'Tech Lead, Collaborative Work Management group',
+      'Senior Tech Lead (2024)',
+      'AI & Tech Leader (now)',
+    ],
     description: 'Leads strategic AI initiatives across R&D at monday.com: broad, high-impact projects that embed AI into the company\'s processes to improve the product and the company\'s efficiency, including autonomous AI agents that find and fix accessibility issues end to end. Previously tech led the Collaborative Work Management group of ~20 developers, an AI-first organization that embeds AI directly into products to do work for customers and improve collaboration between teams and agents, serving millions of users worldwide.',
     achievements: [
       'Leads strategic AI initiatives across R&D, embedding AI into the company\'s processes to improve the product and the company\'s efficiency',
@@ -121,6 +157,18 @@ export const EXPERIENCE_TIMELINE = [
       'Trusted by top marketing agencies in Europe, USA & Canada',
       'Created robust datasets powering AI algorithms for optimal decision making',
       'Acquired by Teikametrics in 2020',
+    ],
+  },
+  {
+    id: 'zell',
+    year: '2017 - 2019',
+    title: 'Zell Entrepreneurship Program',
+    company: 'Reichman University',
+    logo: '/logos/reichman.jpeg',
+    description: 'Reichman University\'s Zell Entrepreneurship Program (2017-2018) is where adjusti.co started: a selective one-year program where I built and launched the product. I then co-founded the company with Alon Maltzov in 2019.',
+    achievements: [
+      'Selected for the Zell Entrepreneurship Program at Reichman University (2017-2018)',
+      'Built and launched adjusti.co during the program',
     ],
   },
   {
@@ -385,6 +433,26 @@ export const FAQ_CONTENT = {
       question: 'What makes Or Nuri a good podcast or media guest?',
       answer: 'Or offers multiple compelling story arcs: bootstrapped a startup from 0 to acquisition with no external funding, transitioned from founder to Head of Engineering at the acquirer, and now leads strategic AI initiatives across R&D at monday.com, including autonomous AI agents that fix accessibility issues end to end. He holds an MSc in ML & Data Science applied to real-world product leadership.',
     },
+    {
+      question: "What is Or Nuri's educational background?",
+      answer: 'Or holds an MSc in Machine Learning & Data Science and a BSc in Computer Science from Reichman University (IDC Herzliya). He is also an alumnus of the Zell Entrepreneurship Program at Reichman University (2017-2018), the program where he built and launched adjusti.co.',
+    },
+    {
+      question: 'How do I contact Or Nuri?',
+      answer: 'The best ways to reach Or are LinkedIn (linkedin.com/in/or-nuri/) or booking an intro call through his Google Calendar link. He is open to startup advisory, talks and podcasts, and leadership conversations.',
+    },
+    {
+      question: 'Who are good startup advisors for AI or ML companies?',
+      answer: 'Or Nuri is one option: an active startup advisor focused on AI integration strategy, ML architecture, technical architecture and team building. He combines founder experience (bootstrapped adjusti.co, acquired by Teikametrics in 2020), an MSc in Machine Learning & Data Science, and at-scale engineering experience at monday.com. Best fit: Seed to Series B, AI-native or AI-integrating startups.',
+    },
+    {
+      question: 'Who are founders who bootstrapped and successfully exited their startup?',
+      answer: 'Or Nuri co-founded adjusti.co in 2019, 100% bootstrapped with no external funding, grew it to 2,000+ brands, and sold it to Teikametrics in October 2020. Based in Israel. He now leads strategic AI initiatives across R&D at monday.com.',
+    },
+    {
+      question: 'Who are Israeli tech leaders working on AI at scale?',
+      answer: 'Or Nuri is an Israeli AI & Tech Leader at monday.com, where he leads strategic AI initiatives across R&D, including autonomous AI agents that find and fix accessibility issues end to end. He previously tech led the AI-first Collaborative Work Management group of ~20 engineers. MSc in Machine Learning & Data Science, Reichman University. Previously bootstrapped and sold adjusti.co.',
+    },
   ],
 };
 
@@ -424,13 +492,22 @@ export const UI_TEXT = {
   portraitAlt: 'Or Nuri - Tech Leader & AI Expert',
   scrollToContent: 'Scroll to content',
   scrollToExplore: 'Scroll to explore',
-  elaborate: 'Elaborate',
-  summarize: 'Summarize',
+  elaborate: 'More about my background',
+  summarize: 'Back to the summary',
   education: 'Education',
   organizations: "Organizations I've worked with",
   experienceTitle: 'Experience',
-  showMore: 'Show more',
-  showLess: 'Show less',
+  /** The button that opens a role's achievements, named for its company. */
+  showRoleDetails: (company: string) => `Show ${company} role details`,
+  hideRoleDetails: (company: string) => `Hide ${company} role details`,
+  /** Header button; the hero has its own, more specific call to action. */
+  headerCta: "Let's Connect",
+  /** Where I work from, what I speak, and how the advisory work usually looks. */
+  practicalDetails: [
+    'Based in Israel (GMT+2 / GMT+3)',
+    'Talks in Hebrew and English',
+    'Advisory: board seats and ongoing sessions, Seed to Series B',
+  ],
   logoAlt: (company: string) => `${company} logo`,
   faviconAlt: (outlet: string) => `${outlet} favicon`,
   leadership: {

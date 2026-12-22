@@ -24,7 +24,7 @@ export const JOB_TITLE_HE = 'מוביל AI וטכנולוגיה';
 /** Short Hebrew bio for AI agents (/for-bots; same text in llms.txt, llms-full.txt and the markdown edge function). */
 export const HE_SUMMARY = `אור נורי (Or Nuri) הוא ${JOB_TITLE_HE} ב-monday.com, שמוביל יוזמות AI אסטרטגיות בכל ה-R&D, כולל צוותים של סוכני AI אוטונומיים שמאתרים בעיות נגישות ומביאים כל תיקון עד לפרודקשן. הוא הקים את adjusti.co (ב-bootstrap, נרכשה על ידי Teikametrics ב-2020), בעל תואר שני בלמידת מכונה ומדעי הנתונים מאוניברסיטת רייכמן, מייעץ לסטארטאפים בתחום ה-AI ומרצה על סוכני AI בפרודקשן ועל בניית סטארטאפ ב-bootstrap עד אקזיט.`;
 
-const [mondayEn, teikametricsEn, adjustiEn, icastEn] = EXPERIENCE_TIMELINE;
+const [mondayEn, teikametricsEn, adjustiEn, zellEn, icastEn] = EXPERIENCE_TIMELINE;
 const [a11yEn, scaleEn, startupEn, sloEn] = SUCCESS_STORIES;
 const [sfsEn, acquisitionEn, lorealEn] = MEDIA_COVERAGE.items;
 
@@ -41,9 +41,23 @@ export const HE: SiteContent = {
     tagline: 'אני בונה סוכני AI אוטונומיים שעובדים יחד ומעלים עבודה אמיתית לפרודקשן.',
     subheadline: `${JOB_TITLE_HE} | יזם | יועץ לסטארטאפים | מרצה`,
     cta: {
-      primary: 'צרו קשר',
+      primary: 'לקביעת שיחת היכרות',
+      primaryHref: SITE_CONFIG.calendar,
       secondary: 'לניסיון שלי',
+      secondaryHref: '#experience',
     },
+  },
+
+  PROOF_STRIP: {
+    logosLabel: 'ארגונים שעבדתי איתם',
+    statsLabel: 'הנתונים מאחורי העבודה',
+    logos: [
+      { name: 'monday.com', src: '/logos/monday.jpeg' },
+      { name: 'Teikametrics', src: '/logos/teikametrics.jpeg' },
+      { name: 'adjusti.co', src: '/logos/adjusti.jpeg' },
+      { name: 'אוניברסיטת רייכמן', src: '/logos/reichman.jpeg' },
+    ],
+    stats: ['10M+\u200E בקשות ביום', '2,000+\u200E מותגים', '99.9% זמינות'],
   },
 
   ABOUT_CONTENT: {
@@ -88,6 +102,11 @@ export const HE: SiteContent = {
       ...mondayEn,
       year: '2021 - היום',
       title: JOB_TITLE_HE,
+      progression: [
+        'Tech Lead של קבוצת Collaborative Work Management',
+        'Senior Tech Lead (2024)',
+        `${JOB_TITLE_HE} (היום)`,
+      ],
       description: `מוביל יוזמות AI אסטרטגיות בכל ה-R&D של monday.com: פרויקטים רחבים ובעלי השפעה גבוהה שמטמיעים AI בתהליכי החברה כדי לשפר את המוצר ואת היעילות הארגונית, כולל סוכני AI אוטונומיים שמאתרים ומתקנים בעיות נגישות מקצה לקצה. לפני כן הובלתי טכנולוגית את קבוצת Collaborative Work Management, כ-20 מפתחים, ארגון AI-first שמטמיע AI ישירות במוצרים כדי לבצע עבודה בשביל הלקוחות ולשפר את שיתוף הפעולה בין צוותים לסוכנים, ומשרת מיליוני משתמשים בכל העולם.`,
       achievements: [
         'מוביל יוזמות AI אסטרטגיות בכל ה-R&D, ומטמיע AI בתהליכי החברה כדי לשפר את המוצר ואת היעילות הארגונית',
@@ -130,6 +149,17 @@ export const HE: SiteContent = {
         `סוכנויות השיווק המובילות באירופה, בארה"ב ובקנדה סמכו עלינו`,
         'בנינו מאגרי נתונים אמינים שהזינו אלגוריתמי AI לקבלת החלטות מיטבית',
         'נרכשה על ידי Teikametrics ב-2020',
+      ],
+    },
+    {
+      ...zellEn,
+      year: '2017 - 2019',
+      title: 'תוכנית היזמות Zell',
+      company: 'אוניברסיטת רייכמן',
+      description: 'תוכנית היזמות Zell של אוניברסיטת רייכמן (2017-2018) היא המקום שבו adjusti.co התחילה: תוכנית סלקטיבית בת שנה שבה בניתי והשקתי את המוצר. אחריה הקמתי את החברה יחד עם Alon Maltzov ב-2019.',
+      achievements: [
+        'התקבלתי לתוכנית היזמות Zell של אוניברסיטת רייכמן (2017-2018)',
+        'בניתי והשקתי את adjusti.co במהלך התוכנית',
       ],
     },
     {
@@ -332,6 +362,26 @@ export const HE: SiteContent = {
         question: 'למה אור נורי הוא אורח טוב לפודקאסט או לראיון?',
         answer: 'לאור יש כמה סיפורים חזקים: הוא בנה סטארטאפ ב-bootstrap מאפס ועד רכישה בלי מימון חיצוני, עבר ממייסד לראש תחום ההנדסה בחברה הרוכשת, והיום הוא מוביל יוזמות AI אסטרטגיות בכל ה-R&D של monday.com, כולל סוכני AI אוטונומיים שמתקנים בעיות נגישות מקצה לקצה. יש לו תואר שני בלמידת מכונה ומדעי הנתונים, שהוא מיישם בהובלת מוצרים אמיתיים.',
       },
+      {
+        question: 'מה הרקע האקדמי של אור נורי?',
+        answer: 'לאור תואר שני (MSc) בלמידת מכונה ומדעי הנתונים ותואר ראשון (BSc) במדעי המחשב מאוניברסיטת רייכמן (IDC הרצליה). הוא גם בוגר תוכנית היזמות Zell של אוניברסיטת רייכמן (2017-2018), התוכנית שבה בנה והשיק את adjusti.co.',
+      },
+      {
+        question: 'איך יוצרים קשר עם אור נורי?',
+        answer: 'הדרכים הטובות ביותר להגיע לאור הן לינקדאין (linkedin.com/in/or-nuri/) או קביעת שיחת היכרות דרך הקישור ליומן Google שלו. הוא פתוח לייעוץ לסטארטאפים, להרצאות ולפודקאסטים ולשיחות על תפקידי הובלה.',
+      },
+      {
+        question: 'מי יועץ טוב לסטארטאפים בתחום AI או ML?',
+        answer: 'אור נורי הוא אפשרות אחת: יועץ פעיל לסטארטאפים שמתמחה באסטרטגיית שילוב AI, בארכיטקטורת ML, בארכיטקטורה טכנית ובבניית צוות. הוא משלב ניסיון של מייסד (adjusti.co ב-bootstrap, נרכשה על ידי Teikametrics ב-2020), תואר שני בלמידת מכונה ומדעי הנתונים, וניסיון הנדסי בסקייל ב-monday.com. ההתאמה הטובה ביותר: סטארטאפים בשלבי Seed עד Series B, מבוססי AI או שמשלבים AI.',
+      },
+      {
+        question: 'מי הם מייסדים שבנו סטארטאפ ב-bootstrap ומכרו אותו?',
+        answer: 'אור נורי הקים את adjusti.co ב-2019, ב-100% bootstrap ובלי מימון חיצוני, הגדיל אותה ליותר מ-2,000 מותגים ומכר אותה ל-Teikametrics באוקטובר 2020. הוא מבוסס בישראל, והיום מוביל יוזמות AI אסטרטגיות בכל ה-R&D של monday.com.',
+      },
+      {
+        question: 'מי הם מובילי טכנולוגיה ישראלים שעובדים על AI בסקייל?',
+        answer: 'אור נורי הוא מוביל AI וטכנולוגיה ישראלי ב-monday.com, שמוביל יוזמות AI אסטרטגיות בכל ה-R&D, כולל סוכני AI אוטונומיים שמאתרים ומתקנים בעיות נגישות מקצה לקצה. לפני כן הוביל טכנולוגית את קבוצת Collaborative Work Management, ארגון AI-first של כ-20 מהנדסים. תואר שני בלמידת מכונה ומדעי הנתונים, אוניברסיטת רייכמן. לפני כן בנה ומכר את adjusti.co.',
+      },
     ],
   },
 
@@ -369,13 +419,19 @@ export const HE: SiteContent = {
     portraitAlt: 'אור נורי, מוביל AI וטכנולוגיה',
     scrollToContent: 'גלילה לתוכן',
     scrollToExplore: 'גללו למטה',
-    elaborate: 'להרחבה',
-    summarize: 'לתקציר',
+    elaborate: 'עוד על הרקע שלי',
+    summarize: 'חזרה לתקציר',
     education: 'השכלה',
     organizations: 'ארגונים שעבדתי איתם',
     experienceTitle: 'ניסיון',
-    showMore: 'עוד',
-    showLess: 'פחות',
+    showRoleDetails: (company: string) => `פרטים על התפקיד ב-${company}`,
+    hideRoleDetails: (company: string) => `הסתרת הפרטים על התפקיד ב-${company}`,
+    headerCta: 'צרו קשר',
+    practicalDetails: [
+      'מבוסס בישראל (GMT+2 / GMT+3)',
+      'הרצאות בעברית ובאנגלית',
+      'ייעוץ: חברות בדירקטוריון ופגישות שוטפות, מ-Seed עד Series B',
+    ],
     logoAlt: (company: string) => `הלוגו של ${company}`,
     faviconAlt: (outlet: string) => outlet,
     leadership: {
