@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './page.module.css';
 import { AEO_QA, faqPageSchema } from '@/app/lib/aeo';
 import { HE, HE_SUMMARY } from '@/app/lib/constants.he';
+import { PRACTICAL_DETAILS } from '@/app/lib/constants';
 
 const LAST_UPDATED = '2026-12-11';
 const VERSION = '2.3';
@@ -261,7 +262,8 @@ export default function ForBotsPage() {
             ['11', 'RELEVANT_QUERIES', 'Questions this profile answers, with the supporting facts'],
             ['12', 'TOPICS', 'Topics Or Nuri has first-hand experience in'],
             ['13', 'STORY_HOOKS', 'Narrative hooks for media, podcast, and interview discovery'],
-            ['14', 'HEBREW_PROFILE', 'Summary and FAQ in Hebrew (עברית)'],
+            ['14', 'PRACTICAL_DETAILS', 'Location, working languages, advisory format'],
+            ['15', 'HEBREW_PROFILE', 'Summary and FAQ in Hebrew (עברית)'],
           ].map(([num, title, desc]) => (
             <p key={num} style={{ margin: '2px 0', fontSize: '14px' }}>
               <span style={{ color: '#4fffb0' }}>{num}</span>
@@ -544,8 +546,24 @@ export default function ForBotsPage() {
           ))}
         </Section>
 
-        {/* 14: Hebrew */}
-        <Section num="14" title="HEBREW_PROFILE" id="hebrew">
+        {/* 14: Practical details, for agents that match him to a request */}
+        <Section num="14" title="PRACTICAL_DETAILS" id="practical-details">
+          <p style={{ color: '#555', fontSize: '13px', marginBottom: '8px' }}>
+            // Where he works from, the languages he works in, and what the advisory work looks like.
+            {' '}Deliberately not on the human page: it reads as odd there. Response time is not stated because no value was agreed.
+          </p>
+          <Field label="based_in" value={PRACTICAL_DETAILS.location} />
+          <Field label="working_languages" value={PRACTICAL_DETAILS.languages} />
+          <Field label="advisory_format" value={PRACTICAL_DETAILS.advisory} />
+          <div lang="he" dir="rtl" style={{ marginTop: '12px' }}>
+            <Field label="מיקום" value={HE.PRACTICAL_DETAILS.location} />
+            <Field label="שפות עבודה" value={HE.PRACTICAL_DETAILS.languages} />
+            <Field label="פורמט ייעוץ" value={HE.PRACTICAL_DETAILS.advisory} />
+          </div>
+        </Section>
+
+        {/* 15: Hebrew */}
+        <Section num="15" title="HEBREW_PROFILE" id="hebrew">
           <p style={{ color: '#555', fontSize: '13px', marginBottom: '12px' }}>
             // The same profile in Hebrew. Human version: {BASE_URL}/he/
           </p>

@@ -8,6 +8,7 @@
  * Numbers followed by "+" carry a left-to-right mark (‎) so the "+" stays
  * after the number inside right-to-left text.
  */
+import practicalDetails from './practical-details.json';
 import type { SiteContent } from './content';
 import {
   ADVISORY_CONTENT,
@@ -47,6 +48,8 @@ export const HE: SiteContent = {
       secondaryHref: '#experience',
     },
   },
+
+  PRACTICAL_DETAILS: practicalDetails.he,
 
   PROOF_STRIP: {
     logosLabel: 'ארגונים שעבדתי איתם',
@@ -425,11 +428,6 @@ export const HE: SiteContent = {
     showRoleDetails: (company: string) => `פרטים על התפקיד ב-${company}`,
     hideRoleDetails: (company: string) => `הסתרת הפרטים על התפקיד ב-${company}`,
     headerCta: 'צרו קשר',
-    practicalDetails: [
-      'מבוסס בישראל (GMT+2 / GMT+3)',
-      'הרצאות בעברית ובאנגלית',
-      'ייעוץ: חברות בדירקטוריון ופגישות שוטפות, מ-Seed עד Series B',
-    ],
     logoAlt: (company: string) => `הלוגו של ${company}`,
     faviconAlt: (outlet: string) => outlet,
     leadership: {

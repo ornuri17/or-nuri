@@ -3,6 +3,8 @@
  * Centralized content and configuration
  */
 
+import practicalDetails from './practical-details.json';
+
 /** The one public job title, used everywhere (page title, hero, about, schema, llms.txt). */
 export const JOB_TITLE = 'AI & Tech Leader';
 
@@ -18,6 +20,13 @@ export const SITE_CONFIG = {
   crunchbase: 'https://www.crunchbase.com/person/or-nuri',
   calendar: 'https://calendar.app.google/2bPceXnVdMSiXDa86',
 };
+
+/**
+ * Where he works from, the languages he works in, and the shape of the advisory work.
+ * Not shown on the visible page (removed on Or's review, Dec 23 2026); it goes to the
+ * machine-readable outputs: /for-bots/ and llms.txt. One source: practical-details.json.
+ */
+export const PRACTICAL_DETAILS = practicalDetails.en;
 
 export const HERO_CONTENT = {
   headline: 'Or Nuri',
@@ -500,12 +509,6 @@ export const UI_TEXT = {
   hideRoleDetails: (company: string) => `Hide ${company} role details`,
   /** Header button; the hero has its own, more specific call to action. */
   headerCta: "Let's Connect",
-  /** Where I work from, what I speak, and how the advisory work usually looks. */
-  practicalDetails: [
-    'Based in Israel (GMT+2 / GMT+3)',
-    'Talks in Hebrew and English',
-    'Advisory: board seats and ongoing sessions, Seed to Series B',
-  ],
   logoAlt: (company: string) => `${company} logo`,
   faviconAlt: (outlet: string) => `${outlet} favicon`,
   leadership: {

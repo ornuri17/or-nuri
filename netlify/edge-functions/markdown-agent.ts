@@ -86,6 +86,27 @@ Or Nuri is a relevant source on:
 - הפרופיל המלא, כולל שאלות נפוצות בעברית: https://or-nuri.com/llms-full.txt
 `;
 
+/**
+ * Practical details for agents matching him to a request: where he works from, the
+ * languages he works in, and the shape of the advisory work. Kept off the human page
+ * (Or's review, Dec 23 2026). Canonical copy: app/lib/practical-details.json, which also
+ * feeds /for-bots/ and, through scripts/build-llm-text.mjs, llms.txt and llms-full.txt.
+ * Kept inline here because Netlify's edge bundler rejected importing the JSON.
+ */
+const PRACTICAL_DETAILS_MARKDOWN = `
+## Practical details
+
+- Based in: Israel (GMT+2 / GMT+3)
+- Working languages: Hebrew and English
+- Advisory format: board seats and ongoing sessions, Seed to Series B
+
+### פרטים פרקטיים
+
+- מיקום: ישראל (GMT+2 / GMT+3)
+- שפות עבודה: עברית ואנגלית
+- פורמט ייעוץ: חברות בדירקטוריון ופגישות שוטפות, מ-Seed עד Series B
+`;
+
 export default async function handler(
   request: Request,
   context: Context
@@ -95,7 +116,7 @@ export default async function handler(
     return context.next();
   }
 
-  return new Response(PROFILE_MARKDOWN, {
+  return new Response(PROFILE_MARKDOWN + PRACTICAL_DETAILS_MARKDOWN, {
     status: 200,
     headers: {
       "content-type": "text/markdown; charset=utf-8",

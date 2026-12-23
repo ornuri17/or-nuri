@@ -7,7 +7,6 @@ import Card from '@/app/components/ui/Card';
 import Button from '@/app/components/ui/Button';
 import SectionHeading from '@/app/components/ui/SectionHeading';
 import Icon from '@/app/components/ui/Icon';
-import PracticalDetails from '@/app/components/ui/PracticalDetails';
 
 const TOPIC_ICONS: Record<string, string> = {
   'agents-in-production': 'accessibility',
@@ -78,10 +77,6 @@ export default function SpeakingSection() {
           >
             {SPEAKING_CONTENT.featured.label}
           </motion.p>
-
-          <motion.div variants={fadeInUp} className="pt-2">
-            <PracticalDetails />
-          </motion.div>
         </motion.div>
       </div>
     </section>
