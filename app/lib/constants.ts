@@ -32,20 +32,18 @@ export const HERO_CONTENT = {
 };
 
 /**
- * Credibility strip at the bottom of the hero: the organizations I worked with
- * and the three headline numbers. Sits inside the first screen, so the proof
- * needs no scrolling.
+ * Client logos at the bottom of the hero. Sits inside the first screen, so the
+ * proof needs no scrolling. The headline numbers that sat next to them were
+ * dropped on Or's review (Dec 22 2026): without context they said nothing.
  */
 export const PROOF_STRIP = {
   logosLabel: 'Organizations I worked with',
-  statsLabel: 'Track record in numbers',
   logos: [
     { name: 'monday.com', src: '/logos/monday.jpeg' },
     { name: 'Teikametrics', src: '/logos/teikametrics.jpeg' },
     { name: 'adjusti.co', src: '/logos/adjusti.jpeg' },
     { name: 'Reichman University', src: '/logos/reichman.jpeg' },
   ],
-  stats: ['10M+ daily requests', '2,000+ brands', '99.9% availability'],
 };
 
 export const ABOUT_CONTENT = {

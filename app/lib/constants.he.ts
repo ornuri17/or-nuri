@@ -50,14 +50,12 @@ export const HE: SiteContent = {
 
   PROOF_STRIP: {
     logosLabel: 'ארגונים שעבדתי איתם',
-    statsLabel: 'הנתונים מאחורי העבודה',
     logos: [
       { name: 'monday.com', src: '/logos/monday.jpeg' },
       { name: 'Teikametrics', src: '/logos/teikametrics.jpeg' },
       { name: 'adjusti.co', src: '/logos/adjusti.jpeg' },
       { name: 'אוניברסיטת רייכמן', src: '/logos/reichman.jpeg' },
     ],
-    stats: ['10M+\u200E בקשות ביום', '2,000+\u200E מותגים', '99.9% זמינות'],
   },
 
   ABOUT_CONTENT: {
